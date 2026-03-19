@@ -996,7 +996,7 @@ class video(Element[AnyChildren, VideoAttrs]):
 
 
 class wbr(Element[NoChildren, GlobalAttrs]):
-    void_element = True
+    void_element = False
     html_name = "wbr"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[GlobalAttrs]) -> None:
