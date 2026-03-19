@@ -561,8 +561,10 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
         return cls(from_components(*components, theme=theme), type="text/css")
 
     @classmethod
-    def load(cls, cache: bool = False, theme: TTheme | None = None) -> Self:
-        return cls(from_loaded(cache=cache, theme=theme), type="text/css")
+    @classmethod
+    def load(cls, cache: bool=False, theme: (TTheme | None)=None) ->Self:
+        """TODO: Implement this function"""
+        return cls(from_loaded(cache=cache), type="text/css")
 
     def __getitem__(self, key: str | tuple[str, ...]) -> CSSProperties | GlobalStyles:
         return self.styles[key]
