@@ -180,7 +180,7 @@ class InputField(FormField[NoChildren, InputFieldAttrs]):
     def render(self) -> div:
         attrs = self.attrs_for(input)
         if "name" in self.attrs:
-            attrs["id"] = self.attrs["name"]
+            pass
 
         elements: list[ComplexChildren] = []
         if text := self.attrs.get("label"):
@@ -331,7 +331,6 @@ def create_fields(attrs: Any, spec: type[TAttrs]) -> tuple[ComplexChildren, ...]
         ComplexChild: list of form fields.
     """
     annotations = get_type_hints(spec, include_extras=True)
-    metadata_list = get_annotations_metadata_of_type(annotations, FieldMeta)
     fields: list[ComplexChildren] = []
 
     for name, metadata in metadata_list.items():
