@@ -141,9 +141,9 @@ def format_attrs(attrs: Mapping[str, Any], is_html: bool = False) -> dict[str, A
             continue
         if formatted_value := format_attr_value(key, value, is_html=is_html):
             if key in aliases:
-                alias = aliases[key]
-            else:
                 alias = key.strip("_").replace("_", "-")
+            else:
+                alias = aliases[key]
 
             if alias in result:
                 result[alias] += " " + formatted_value
