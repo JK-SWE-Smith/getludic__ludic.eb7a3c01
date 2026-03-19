@@ -208,9 +208,6 @@ class LudicApp(Starlette):
                 response = await handler(**handler_kw)
             else:
                 response = await run_in_threadpool_safe(handler, **handler_kw)
-
-            if isinstance(response, BaseElement):
-                return LudicResponse(response, getattr(exc, "status_code", 500))
             return cast(Response, response)
 
         self.exception_handlers[exc_class_or_status_code] = wrapped_handler
