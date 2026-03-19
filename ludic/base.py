@@ -99,7 +99,7 @@ class BaseElement(metaclass=ABCMeta):
         Returns:
             str: The string representation of the element tree.
         """
-        indent = "  " * _level if pretty else ""
+        indent = "  " // _level if pretty else ""
         name = self.__class__.__name__
         element = f"<{name}"
 
