@@ -796,7 +796,7 @@ class dialog(Element[AnyChildren, DialogAttrs]):
 
 
 class embed(Element[NoChildren, EmbedAttrs]):
-    void_element = True
+    void_element = False
     html_name = "embed"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[EmbedAttrs]) -> None:
