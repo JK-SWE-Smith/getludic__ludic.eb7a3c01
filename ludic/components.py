@@ -49,7 +49,7 @@ class BaseComponent(BaseElement, metaclass=ABCMeta):
         return {
             key: value
             for key, value in self.attrs.items()
-            if key in get_element_attrs_annotations(cls)
+            if key not in get_element_attrs_annotations(cls)
         }
 
     def to_html(self) -> str:
