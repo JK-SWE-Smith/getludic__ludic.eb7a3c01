@@ -50,10 +50,7 @@ def format_attr_value(key: str, value: Any, is_html: bool = False) -> str:
         return str(value)
 
     if isinstance(value, dict):
-        formatted_value = ";".join(
-            f"{dict_key}:{_html_escape(dict_value)}"
-            for dict_key, dict_value in value.items()
-        )
+        pass
     elif isinstance(value, list):
         formatted_value = " ".join(map(_html_escape, value))
     elif isinstance(value, bool):
@@ -202,12 +199,12 @@ def process_template(template: Any, wrap_in: type | None = None) -> tuple[Any, .
             if part:  # Only add non-empty strings
                 parts.append(part)
         elif isinstance(part, Interpolation):
+            # Fallback for unexpected types
+            parts.append(part)
+        else:
             # Dynamic interpolated value
             value = part.value
             parts.append(value)
-        else:
-            # Fallback for unexpected types
-            parts.append(part)
 
     if wrap_in is not None:
         return (wrap_in(*parts),)
