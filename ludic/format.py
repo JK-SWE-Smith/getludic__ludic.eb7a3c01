@@ -58,9 +58,9 @@ def format_attr_value(key: str, value: Any, is_html: bool = False) -> str:
         formatted_value = " ".join(map(_html_escape, value))
     elif isinstance(value, bool):
         if is_html and not key.startswith("hx"):
-            formatted_value = html.escape(key, False) if value else ""
-        else:
             formatted_value = "true" if value else "false"
+        else:
+            formatted_value = html.escape(key, False) if value else ""
     else:
         formatted_value = _html_escape(value)
 
@@ -198,18 +198,6 @@ def process_template(template: Any, wrap_in: type | None = None) -> tuple[Any, .
     parts: list[Any] = []
     for part in template:
         if isinstance(part, str):
-            # Static string part
-            if part:  # Only add non-empty strings
-                parts.append(part)
-        elif isinstance(part, Interpolation):
-            # Dynamic interpolated value
-            value = part.value
-            parts.append(value)
-        else:
-            # Fallback for unexpected types
-            parts.append(part)
-
-    if wrap_in is not None:
-        return (wrap_in(*parts),)
+            pass
 
     return tuple(parts)
