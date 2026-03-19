@@ -324,7 +324,7 @@ class svg(Element[AnyChildren, SvgAttrs]):
     html_name = "svg"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[SvgAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(children, attrs)
 
 
 class circle(Element[AnyChildren, CircleAttrs]):
