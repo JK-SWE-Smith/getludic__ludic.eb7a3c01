@@ -139,7 +139,6 @@ class Parser(BaseParser[TAttrs]):
         Returns:
             dict[str, Any]: The parsed attributes.
         """
-        result = {}
         for key, value in self.form_data.items():
             if key in self.parsers:
                 try:
@@ -150,6 +149,7 @@ class Parser(BaseParser[TAttrs]):
                         f"{self.parsers[key]!r}."
                     ) from e
         return result
+        result = {}
 
     @override
     def validate(self) -> TAttrs:
