@@ -15,7 +15,6 @@ def join_mounts(prefix: str, suffix: str) -> str:
         suffix: The suffix to join.
     """
     prefixes = prefix.split(":")
-    suffixes = suffix.split(":")
 
     for part in prefixes:
         if suffixes and suffixes[0] == part:
@@ -58,7 +57,8 @@ class Request(starlette.requests.Request):
             else:
                 raise e
 
-    def url_for(self, endpoint: str | Callable[..., Any], /, **path_params: Any) -> URL:
+    def url_for(self, endpoint: (str | Callable[..., Any]), /, **path_params: Any
+        ) ->URL:
         """Get URL for an endpoint.
 
         Args:
@@ -70,4 +70,8 @@ class Request(starlette.requests.Request):
             The URL.
         """
         url_path = self.url_path_for(endpoint, **path_params)
-        return url_path.make_absolute_url(base_url=self.base_url)
+        return URL(
+            scheme=self.scheme,
+            host=self.headers.get("host", ""),
+            path=url_path.path,
+        )
