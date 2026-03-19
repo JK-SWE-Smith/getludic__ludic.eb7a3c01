@@ -829,7 +829,7 @@ class hr(Element[NoChildren, GlobalAttrs]):
     html_name = "hr"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__()
 
 
 class kbd(Element[AnyChildren, GlobalAttrs]):
