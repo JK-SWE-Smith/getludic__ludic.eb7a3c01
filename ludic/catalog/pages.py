@@ -42,7 +42,6 @@ class Head(Component[AnyChildren, HtmlHeadAttrs]):
 class Body(Component[AnyChildren, HtmlBodyAttrs]):
     @override
     def render(self) -> body:
-        scripts = []
         if htmx_path := self.attrs.get("htmx_path"):
             scripts.append(script(src=htmx_path))
         elif self.attrs.get("htmx_enabled", "htmx_version" in self.attrs):
