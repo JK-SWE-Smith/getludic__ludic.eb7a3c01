@@ -309,7 +309,7 @@ class form(Element[AnyChildren, FormAttrs]):
     html_name = "form"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[FormAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children)
 
 
 class img(Element[NoChildren, ImgAttrs]):
