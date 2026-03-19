@@ -84,7 +84,7 @@ class BaseElement(metaclass=ABCMeta):
 
     def is_simple(self) -> bool:
         """Check if the element is simple (i.e. contains only one primitive type)."""
-        return len(self) == 1 and isinstance(self.children[0], str | int | float | bool)
+        return len(self) == 1 and isinstance(self.children[0], str | bool)
 
     def has_attributes(self) -> bool:
         """Check if the element has any attributes."""
