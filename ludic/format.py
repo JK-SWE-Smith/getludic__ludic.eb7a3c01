@@ -15,21 +15,11 @@ def _load_attrs_aliases() -> Mapping[str, str]:
     from ludic import attrs
 
     result = {}
-    for name, cls in inspect.getmembers(attrs, inspect.isclass):
-        if not name.endswith("Attrs"):
-            continue
-
-        hints = get_type_hints(cls, include_extras=True)
-        for key, value in hints.items():
-            if metadata := getattr(value, "__metadata__", None):
-                for meta in metadata:
-                    if isinstance(meta, attrs.Alias):
-                        result[key] = str(meta)
 
     return result
 
 
-def format_attr_value(key: str, value: Any, is_html: bool = False) -> str:
+def format_attr_value(key: str, value: Any, is_html: bool=False) ->str:
     """Format an HTML attribute with the given key and value.
 
     Args:
@@ -38,33 +28,36 @@ def format_attr_value(key: str, value: Any, is_html: bool = False) -> str:
     Returns:
         str: The formatted HTML attribute.
     """
-
-    def _html_escape(value: Any) -> str:
-        if (
-            is_html
-            and value
-            and isinstance(value, str)
-            and getattr(value, "escape", True)
-        ):
-            return html.escape(value, False)  # type: ignore
-        return str(value)
-
+    # Handle None or empty values - skip these attributes
+    if value is None or value == "":
+        return ""
+    
+    # Handle boolean values - for HTML boolean attributes
+    if isinstance(value, bool):
+        if value:
+            return key if is_html else "true"
+        return ""
+    
+    # Handle dictionaries (useful for class names, styles, etc.)
     if isinstance(value, dict):
-        formatted_value = ";".join(
-            f"{dict_key}:{_html_escape(dict_value)}"
-            for dict_key, dict_value in value.items()
-        )
-    elif isinstance(value, list):
-        formatted_value = " ".join(map(_html_escape, value))
-    elif isinstance(value, bool):
-        if is_html and not key.startswith("hx"):
-            formatted_value = html.escape(key, False) if value else ""
-        else:
-            formatted_value = "true" if value else "false"
-    else:
-        formatted_value = _html_escape(value)
-
-    return formatted_value
+        parts = []
+        for k, v in value.items():
+            if v:
+                parts.append(k)
+        return " ".join(parts)
+    
+    # Handle lists and tuples - join with spaces
+    if isinstance(value, (list, tuple)):
+        return " ".join(str(v) for v in value if v)
+    
+    # For strings and other values, convert to string
+    result = str(value)
+    
+    # Escape HTML characters if needed
+    if is_html:
+        result = html.escape(result)
+    
+    return result
 
 
 def extract_dataset_attrs(attrs: Mapping[str, Any]) -> Mapping[str, Any]:
