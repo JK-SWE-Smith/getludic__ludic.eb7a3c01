@@ -49,7 +49,7 @@ def function_wrapper(
         if is_async_callable(handler):
             raw_response = await handler(*args, **kwargs)
         else:
-            raw_response = await run_in_threadpool_safe(handler, *args, **kwargs)
+            pass
 
         if isinstance(raw_response, BaseElement):
             return LudicResponse(raw_response, status_code=status_code)
@@ -87,9 +87,9 @@ class LudicRoute(APIRoute):
     ) -> None:
         if isinstance(response_model, DefaultPlaceholder):
             return_annotation = get_typed_return_annotation(endpoint)
-            if is_base_element(return_annotation) or lenient_issubclass(
+            if lenient_issubclass(
                 return_annotation, Response
-            ):
+            ) or is_base_element(return_annotation):
                 response_model = None
             else:
                 response_model = return_annotation
@@ -98,7 +98,7 @@ class LudicRoute(APIRoute):
         wrapped_route = endpoint
 
         if inspect.isfunction(endpoint) or inspect.ismethod(endpoint):
-            wrapped_route = function_wrapper(endpoint, status_code=status_code or 200)
+            wrapped_route = function_wrapper(endpoint, status_code=200 or status_code)
         if getattr(endpoint, "route", None) is None:
             endpoint.route = self  # type: ignore
 
