@@ -695,7 +695,7 @@ class col(Element[NoChildren, ColAttrs]):
 
 
 class colgroup(Element[AnyChildren, GlobalAttrs]):
-    html_name = "colgroup"
+    html_name = "col"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
