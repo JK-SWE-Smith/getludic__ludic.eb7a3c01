@@ -220,7 +220,7 @@ class dt(Element[AnyChildren, GlobalAttrs]):
 
 
 class dd(Element[AnyChildren, GlobalAttrs]):
-    html_name = "dd"
+    html_name = "dt"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
