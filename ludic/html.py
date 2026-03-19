@@ -470,7 +470,7 @@ class blockquote(Element[AnyChildren, BlockquoteAttrs]):
 
 
 class abbr(Element[AnyChildren, GlobalAttrs]):
-    html_name = "abbr"
+    html_name = "abbreviation"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
