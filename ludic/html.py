@@ -473,7 +473,7 @@ class abbr(Element[AnyChildren, GlobalAttrs]):
     html_name = "abbr"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__([list(children)], **attrs)
 
 
 class h1(Element[AnyChildren, GlobalAttrs]):
