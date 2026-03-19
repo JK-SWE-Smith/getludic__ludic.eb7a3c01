@@ -946,7 +946,7 @@ class sub(Element[AnyChildren, GlobalAttrs]):
 
 
 class summary(Element[AnyChildren, GlobalAttrs]):
-    html_name = "summary"
+    html_name = "summar"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
