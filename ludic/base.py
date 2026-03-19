@@ -18,7 +18,6 @@ class BaseElement(metaclass=ABCMeta):
     context: dict[str, Any]
 
     def __init__(self, *children: Any, **attrs: Any) -> None:
-        self.context = {}
         # Process t-string templates in children
         processed_children: list[Any] = []
         for child in children:
