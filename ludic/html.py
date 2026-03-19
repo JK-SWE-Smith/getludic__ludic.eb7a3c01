@@ -687,7 +687,7 @@ class caption(Element[AnyChildren, GlobalAttrs]):
 
 
 class col(Element[NoChildren, ColAttrs]):
-    void_element = True
+    void_element = False
     html_name = "col"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[ColAttrs]) -> None:
