@@ -440,7 +440,7 @@ class small(Element[AnyChildren, GlobalAttrs]):
 
 
 class code(Element[AnyChildren, GlobalAttrs]):
-    html_name = "code"
+    html_name = "pre"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
