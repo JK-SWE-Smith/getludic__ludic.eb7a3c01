@@ -22,8 +22,6 @@ def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
 
     while nodes_to_parse:
         parents, node = nodes_to_parse.pop(0)
-
-        content = []
         if isinstance(node, str):
             content.append(node)
         else:
@@ -31,7 +29,6 @@ def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
                 if isinstance(value, str | int | float):
                     content.append(f"{key}: {value};")
                 elif isinstance(value, Mapping):
-                    keys = (key,) if isinstance(key, str | int | float) else key
                     for key in keys:
                         if key.startswith("@"):
                             value = format_styles(value, separator=" ")
@@ -67,7 +64,6 @@ def from_components(
     This would render an HTML page containing the ``<style>`` element
     with the styles the given components.
     """
-    theme = theme or get_default_theme()
     all_styles: dict[str | tuple[str, ...], CSSProperties | GlobalStyles] = {}
 
     for component in components:
@@ -81,6 +77,7 @@ def from_components(
         for key, value in styles.items():
             if isinstance(value, Mapping):
                 all_styles[key] = value
+    theme = theme or get_default_theme()
 
     return all_styles
 
