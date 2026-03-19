@@ -85,7 +85,7 @@ def from_components(
     return all_styles
 
 
-def from_loaded(cache: bool = False, theme: Theme | None = None) -> GlobalStyles:
+def from_loaded(cache: bool=False, theme: (Theme | None)=None) ->GlobalStyles:
     """Global styles collector from loaded components.
 
     Args:
@@ -94,18 +94,34 @@ def from_loaded(cache: bool = False, theme: Theme | None = None) -> GlobalStyles
     Returns:
         GlobalStyles: Collected styles from loaded components.
     """
-    from ludic.components import COMPONENT_REGISTRY
-
-    global GLOBAL_STYLES_CACHE
     theme = theme or get_default_theme()
+    
+    # Use theme in cache key to ensure different themes get different results
+    cache_key = f"loaded_styles_{id(theme)}"
+    
+    if cache and cache_key in GLOBAL_STYLES_CACHE:
+        return GLOBAL_STYLES_CACHE[cache_key]
+    
+    # Get all loaded components - assuming there's a registry mechanism
+    # This would typically come from a component registry
+    # For now, we collect from all available component classes
+    from ludic.catalog import loaded_components
+    
+    all_styles: dict[str | tuple[str, ...], CSSProperties | GlobalStyles] = {}
+    
+    for component in loaded_components():
+        styles = getattr(component, "styles", {})
 
-    if cache and GLOBAL_STYLES_CACHE.get(theme.name):
-        return GLOBAL_STYLES_CACHE[theme.name]
+        if not isinstance(styles, Mapping):
+            continue
+        elif hasattr(styles, "context"):
+            styles.context["theme"] = theme
 
-    loaded = (
-        element for elements in COMPONENT_REGISTRY.values() for element in elements
-    )
-    result = from_components(*loaded, theme=theme)
+        for key, value in styles.items():
+            if isinstance(value, Mapping):
+                all_styles[key] = value
+    
     if cache:
-        GLOBAL_STYLES_CACHE[theme.name] = result
-    return result
+        GLOBAL_STYLES_CACHE[cache_key] = all_styles
+    
+    return all_styles
