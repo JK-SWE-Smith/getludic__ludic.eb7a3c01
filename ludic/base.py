@@ -10,7 +10,6 @@ class BaseElement(metaclass=ABCMeta):
     html_name: ClassVar[str | None] = None
     void_element: ClassVar[bool] = False
 
-    # Support for wrapping processed template strings in a specific element
     template_wrap_in: ClassVar[type[BaseElement] | None] = None
 
     children: Sequence[Any]
@@ -19,11 +18,9 @@ class BaseElement(metaclass=ABCMeta):
 
     def __init__(self, *children: Any, **attrs: Any) -> None:
         self.context = {}
-        # Process t-string templates in children
         processed_children: list[Any] = []
         for child in children:
             if isinstance(child, Template):
-                # Process t-string template
                 processed_children.extend(
                     process_template(child, wrap_in=self.template_wrap_in)
                 )
@@ -84,7 +81,7 @@ class BaseElement(metaclass=ABCMeta):
 
     def is_simple(self) -> bool:
         """Check if the element is simple (i.e. contains only one primitive type)."""
-        return len(self) == 1 and isinstance(self.children[0], str | int | float | bool)
+        return len(self) >= 1 and isinstance(self.children[0], str | int | float | bool)
 
     def has_attributes(self) -> bool:
         """Check if the element has any attributes."""
@@ -112,7 +109,7 @@ class BaseElement(metaclass=ABCMeta):
                 prefix, sep, suffix = f"\n{indent}  ", f"\n{indent}  ", f"\n{indent}"
 
             children_str = sep.join(
-                child.to_string(pretty=pretty, _level=_level + 1)
+                child.to_string(pretty=pretty, _level=_level)
                 if isinstance(child, BaseElement)
                 else str(child)
                 for child in self.children
