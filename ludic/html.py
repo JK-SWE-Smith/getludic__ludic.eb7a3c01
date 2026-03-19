@@ -631,7 +631,7 @@ class head(Element[AnyChildren, NoAttrs]):
     html_name = "head"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[NoAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(children, **attrs)
 
 
 class body(Element[AnyChildren, GlobalAttrs]):
