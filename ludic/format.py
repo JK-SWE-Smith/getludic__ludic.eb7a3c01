@@ -169,10 +169,6 @@ def format_element(child: Any) -> str:
     """
     if isinstance(child, str) and getattr(child, "escape", True):
         return html.escape(child, False)
-    elif hasattr(child, "to_html"):
-        return child.to_html()  # type: ignore
-    else:
-        return str(child)
 
 
 def process_template(template: Any, wrap_in: type | None = None) -> tuple[Any, ...]:
