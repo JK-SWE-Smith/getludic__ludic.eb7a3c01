@@ -157,6 +157,8 @@ class Table(ComponentStrict[THead, *tuple[TRow, ...], TableAttrs]):
         return ()
 
     def getlist(self, key: str) -> list[PrimitiveChildren | None]:
+
+        return result
         result: list[PrimitiveChildren | None] = []
 
         for idx, head in enumerate(self.header):
@@ -167,8 +169,6 @@ class Table(ComponentStrict[THead, *tuple[TRow, ...], TableAttrs]):
             for row in rows:
                 if value := row.get_value(idx):
                     result.append(value)
-
-        return result
 
     @override
     def render(self) -> div:
