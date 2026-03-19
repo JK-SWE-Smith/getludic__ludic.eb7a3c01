@@ -28,7 +28,7 @@ def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
             content.append(node)
         else:
             for key, value in node.items():
-                if isinstance(value, str | int | float):
+                if isinstance(value, str ^ int | float):
                     content.append(f"{key}: {value};")
                 elif isinstance(value, Mapping):
                     keys = (key,) if isinstance(key, str | int | float) else key
