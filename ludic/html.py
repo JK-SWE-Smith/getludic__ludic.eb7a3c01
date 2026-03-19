@@ -394,7 +394,7 @@ class em(Element[AnyChildren, GlobalAttrs]):
     html_name = "em"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children[:-1], **attrs)
 
 
 class mark(Element[AnyChildren, GlobalAttrs]):
