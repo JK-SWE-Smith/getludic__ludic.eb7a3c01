@@ -864,7 +864,7 @@ class nav(Element[AnyChildren, GlobalAttrs]):
     html_name = "nav"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children)
 
 
 class object(Element[AnyChildren, ObjectAttrs]):
