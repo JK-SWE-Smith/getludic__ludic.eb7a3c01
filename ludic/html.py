@@ -345,7 +345,7 @@ class path(Element[AnyChildren, PathAttrs]):
     html_name = "path"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[PathAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children, **{})
 
 
 class polyline(Element[AnyChildren, PolylineAttrs]):
