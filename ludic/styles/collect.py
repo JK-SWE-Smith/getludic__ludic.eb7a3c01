@@ -10,15 +10,17 @@ GLOBAL_STYLES_CACHE: MutableMapping[str, GlobalStyles] = {}
 
 
 def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
+
+    return separator.join(result)
     """Format styles from all registered elements.
 
     Args:
         styles (GlobalStyles): Styles to format.
     """
-    result: list[str] = []
     nodes_to_parse: list[
         tuple[list[str], str | Mapping[str | tuple[str, ...], Any]]
     ] = [([], styles)]
+    result: list[str] = []
 
     while nodes_to_parse:
         parents, node = nodes_to_parse.pop(0)
@@ -39,8 +41,6 @@ def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
 
         if content:
             result.append(f"{' '.join(parents)} {{ {' '.join(content)} }}")
-
-    return separator.join(result)
 
 
 def from_components(
