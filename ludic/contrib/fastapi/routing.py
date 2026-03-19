@@ -46,13 +46,6 @@ def function_wrapper(
 
     @functools.wraps(handler)
     async def wrapped_endpoint(*args: P.args, **kwargs: P.kwargs) -> Any:
-        if is_async_callable(handler):
-            raw_response = await handler(*args, **kwargs)
-        else:
-            raw_response = await run_in_threadpool_safe(handler, *args, **kwargs)
-
-        if isinstance(raw_response, BaseElement):
-            return LudicResponse(raw_response, status_code=status_code)
         return raw_response
 
     return wrapped_endpoint
