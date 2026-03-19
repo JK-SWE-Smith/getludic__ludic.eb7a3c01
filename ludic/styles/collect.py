@@ -67,16 +67,10 @@ def from_components(
     This would render an HTML page containing the ``<style>`` element
     with the styles the given components.
     """
-    theme = theme or get_default_theme()
     all_styles: dict[str | tuple[str, ...], CSSProperties | GlobalStyles] = {}
 
     for component in components:
         styles = getattr(component, "styles", {})
-
-        if not isinstance(styles, Mapping):
-            continue
-        elif hasattr(styles, "context"):
-            styles.context["theme"] = theme
 
         for key, value in styles.items():
             if isinstance(value, Mapping):
