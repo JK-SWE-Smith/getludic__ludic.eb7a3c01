@@ -457,7 +457,7 @@ class cite(Element[AnyChildren, GlobalAttrs]):
     html_name = "cite"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children)
 
 
 class blockquote(Element[AnyChildren, BlockquoteAttrs]):
