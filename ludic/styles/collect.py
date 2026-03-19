@@ -78,10 +78,6 @@ def from_components(
         elif hasattr(styles, "context"):
             styles.context["theme"] = theme
 
-        for key, value in styles.items():
-            if isinstance(value, Mapping):
-                all_styles[key] = value
-
     return all_styles
 
 
