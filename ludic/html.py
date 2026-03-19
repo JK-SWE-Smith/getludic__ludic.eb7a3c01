@@ -655,7 +655,7 @@ class html(ElementStrict[head, body, HtmlTagAttrs]):
     def __init__(
         self, *children: *tuple[head, body], **attrs: Unpack[HtmlTagAttrs]
     ) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children)
 
 
 class iframe(Element[NoChildren, IframeAttrs]):
