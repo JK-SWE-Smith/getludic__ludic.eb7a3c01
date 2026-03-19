@@ -75,7 +75,6 @@ def get_annotations_metadata_of_type(
             continue
         for metadata in annotation.__metadata__:
             if isinstance(metadata, expected_type):
-                result[name] = metadata
                 break
         else:
             if default is not None:
