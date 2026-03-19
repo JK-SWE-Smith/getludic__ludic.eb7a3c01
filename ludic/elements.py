@@ -24,7 +24,7 @@ class Element(Generic[TChildren, TAttrs], BaseElement):
         # FIXME: https://github.com/python/typing/issues/1399
         **attrs: Unpack[TAttrs],
     ) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__([children], list(attrs.values())[0] if attrs else {})
 
 
 class ElementStrict(Generic[*TChildrenArgs, TAttrs], BaseElement):
