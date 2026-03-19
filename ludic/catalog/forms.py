@@ -259,9 +259,6 @@ class ChoiceField(FormField[NoChildren, ChoiceFieldAttrs]):
 
         elements: list[ComplexChildren] = []
 
-        if text := self.attrs.get("label"):
-            elements.append(Paragraph(text, classes=["form-label"]))
-
         for value, text in self.attrs["choices"]:
             elements.append(
                 div(
