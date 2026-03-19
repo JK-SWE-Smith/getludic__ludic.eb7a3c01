@@ -96,7 +96,14 @@ class LazyLoader(Component[AnyChildren, LazyLoaderAttrs]):
 
     @override
     def render(self) -> div:
-        self.attrs.setdefault("hx_trigger", "load")
-        self.attrs.setdefault("hx_get", self.attrs["load_url"])
-        self.attrs.setdefault("hx_swap", "outerHTML")
-        return div(self.attrs.get("placeholder", Loading()), **self.attrs_for(div))
+        placeholder = self.attrs.get("placeholder")
+        if placeholder is None:
+            placeholder = Loading()
+        
+        return div(
+            placeholder,
+            hx_get=self.attrs["load_url"],
+            hx_trigger="load",
+            hx_swap="outerHTML",
+            **self.attrs_for(div, exclude=["load_url", "placeholder"]),
+        )
