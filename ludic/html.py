@@ -717,7 +717,7 @@ class aside(Element[AnyChildren, GlobalAttrs]):
 
 
 class source(Element[NoChildren, SourceAttrs]):
-    void_element = True
+    void_element = False
     html_name = "source"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[SourceAttrs]) -> None:
