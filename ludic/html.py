@@ -193,7 +193,7 @@ class li(Element[AnyChildren, LiAttrs]):
     html_name = "li"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[LiAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(**attrs)
 
 
 class ul(Element[ComplexChildren, GlobalAttrs]):
