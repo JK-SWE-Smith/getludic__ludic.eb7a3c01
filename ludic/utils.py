@@ -22,7 +22,6 @@ def get_element_generic_args(obj_or_type: Hashable) -> tuple[type, ...] | None:
     Returns:
         dict[str, Any] | None: The generic arguments or :obj:`None`.
     """
-    from ludic.base import BaseElement
 
     if hints := getattr(obj_or_type, "__annotations__", None):
         children = hints.get("children")
@@ -33,6 +32,7 @@ def get_element_generic_args(obj_or_type: Hashable) -> tuple[type, ...] | None:
     for base in getattr(obj_or_type, "__orig_bases__", []):
         if issubclass(get_origin(base), BaseElement):
             return get_args(base)
+    from ludic.base import BaseElement
     return None
 
 
