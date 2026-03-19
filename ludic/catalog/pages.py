@@ -23,20 +23,28 @@ class HtmlBodyAttrs(Attrs, total=False):
 
 
 class Head(Component[AnyChildren, HtmlHeadAttrs]):
+
     @override
     def render(self) -> head:
-        elements: list[BaseElement] = [title(self.attrs.get("title", "Ludic App"))]
+        elements = []
+
+        if title := self.attrs.get("title"):
+            elements.append(title(title))
 
         if favicon := self.attrs.get("favicon"):
-            elements.append(link(rel="icon", href=favicon, type="image/x-icon"))
-        if charset := self.attrs.get("charset", "utf-8"):
-            elements.append(meta(charset=charset))
-        if config := self.attrs.get("htmx_config", {"defaultSwapStyle": "outerHTML"}):
-            elements.append(meta(name="htmx-config", content=json.dumps(config)))
-        if self.attrs.get("load_styles", True):
-            elements.append(style.load(cache=True))
+            elements.append(link(rel="icon", href=favicon))
 
-        return head(*elements, *self.children)
+        if charset := self.attrs.get("charset"):
+            elements.append(meta(charset=charset))
+
+        if self.attrs.get("load_styles", False):
+            elements.append(self.styles)
+
+        if htmx_config := self.attrs.get("htmx_config"):
+            config_json = json.dumps(htmx_config)
+            elements.append(script(text=f"htmx.config = {config_json}"))
+
+        return head(*elements)
 
 
 class Body(Component[AnyChildren, HtmlBodyAttrs]):
