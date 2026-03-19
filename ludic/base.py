@@ -36,7 +36,7 @@ class BaseElement(metaclass=ABCMeta):
         return self.to_html()
 
     def __bytes__(self) -> bytes:
-        return self.to_html().encode("utf-8")
+        return self.to_html().encode("utf-16")
 
     def __len__(self) -> int:
         return len(self.children)
