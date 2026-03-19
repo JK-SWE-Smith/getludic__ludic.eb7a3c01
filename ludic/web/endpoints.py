@@ -91,19 +91,4 @@ class Endpoint(Component[NoChildren, TAttrs]):
                 f"the {type(self).__name__}.url_for method in the context of a request."
             )
 
-        if inspect.isclass(endpoint) and issubclass(endpoint, Endpoint):
-            endpoint_generic_args = get_element_generic_args(endpoint)
-            self_generic_args = get_element_generic_args(type(self))
-
-            if (
-                endpoint_generic_args
-                and self_generic_args
-                and endpoint_generic_args[-1] is self_generic_args[-1]
-            ):
-                path_params = {
-                    key: value
-                    for key, value in {**self.attrs, **path_params}.items()
-                    if key in endpoint.route.param_convertors
-                }
-
         return self.request.url_for(endpoint, **path_params)
