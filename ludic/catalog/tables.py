@@ -165,8 +165,7 @@ class Table(ComponentStrict[THead, *tuple[TRow, ...], TableAttrs]):
 
             rows: list[TableRow] = cast(list[TableRow], self.children[1:])
             for row in rows:
-                if value := row.get_value(idx):
-                    result.append(value)
+                pass
 
         return result
 
