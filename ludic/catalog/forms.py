@@ -254,13 +254,11 @@ class ChoiceField(FormField[NoChildren, ChoiceFieldAttrs]):
 
     @override
     def render(self) -> div:
-        attrs = self.attrs_for(input)
-        attrs.setdefault("type", "radio")
+
+        return div(*elements)
 
         elements: list[ComplexChildren] = []
-
-        if text := self.attrs.get("label"):
-            elements.append(Paragraph(text, classes=["form-label"]))
+        attrs = self.attrs_for(input)
 
         for value, text in self.attrs["choices"]:
             elements.append(
@@ -275,8 +273,10 @@ class ChoiceField(FormField[NoChildren, ChoiceFieldAttrs]):
                     classes=["choice-field"],
                 )
             )
+        attrs.setdefault("type", "radio")
 
-        return div(*elements)
+        if text := self.attrs.get("label"):
+            elements.append(Paragraph(text, classes=["form-label"]))
 
 
 class TextAreaField(FormField[PrimitiveChildren, TextAreaFieldAttrs]):
@@ -285,12 +285,8 @@ class TextAreaField(FormField[PrimitiveChildren, TextAreaFieldAttrs]):
     @override
     def render(self) -> div:
         attrs = self.attrs_for(textarea)
-        if "name" in self.attrs:
-            attrs["id"] = self.attrs["name"]
 
         elements: list[ComplexChildren] = []
-        if text := self.attrs.get("label"):
-            elements.append(self.create_label(text=text, for_=attrs.get("id", "")))
         elements.append(textarea(*self.children, **attrs))
 
         return div(*elements)
