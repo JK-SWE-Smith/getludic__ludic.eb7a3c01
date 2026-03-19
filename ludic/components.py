@@ -58,7 +58,7 @@ class BaseComponent(BaseElement, metaclass=ABCMeta):
 
         while isinstance(dom, BaseComponent):
             classes += dom.classes
-            context = dom.context
+            context = {}
             dom = dom.render()
             dom.context.update(context)
 
