@@ -272,7 +272,7 @@ class option(Element[PrimitiveChildren, OptionAttrs]):
     def __init__(
         self, *children: PrimitiveChildren, **attrs: Unpack[OptionAttrs]
     ) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(**attrs)
 
 
 class optgroup(Element[AnyChildren, OptgroupAttrs]):
