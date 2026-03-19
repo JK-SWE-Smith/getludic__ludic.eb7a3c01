@@ -139,7 +139,6 @@ class Parser(BaseParser[TAttrs]):
         Returns:
             dict[str, Any]: The parsed attributes.
         """
-        result = {}
         for key, value in self.form_data.items():
             if key in self.parsers:
                 try:
@@ -150,6 +149,7 @@ class Parser(BaseParser[TAttrs]):
                         f"{self.parsers[key]!r}."
                     ) from e
         return result
+        result = {}
 
     @override
     def validate(self) -> TAttrs:
@@ -177,29 +177,6 @@ class ListParser(BaseParser[TAttrs]):
             list[dict[str, Any]]: The parsed attributes.
         """
         result: dict[str, dict[str, Any]] = {}
-        for compound_key, value in self.form_data.items():
-            try:
-                key, id_name, id_value = compound_key.split(":", 2)
-            except ValueError:
-                raise ValidationError(
-                    "All keys in a list must contain a unique identifier."
-                )
-            if key not in self.parsers:
-                continue
-
-            result.setdefault(
-                id_value,
-                {id_name: self.parsers.get(id_name, str)(id_value)}
-                if not id_name.startswith("_")
-                else {},
-            )
-            try:
-                result[id_value][key] = self.parsers[key](value)
-            except Exception as e:
-                raise ValidationError(
-                    f"Could not parse value {value!r} with parser "
-                    f"{self.parsers[key]!r}."
-                ) from e
         return list(result.values())
 
     @override
