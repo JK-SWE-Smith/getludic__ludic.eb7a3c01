@@ -75,12 +75,18 @@ class BaseElement(metaclass=ABCMeta):
         return format_attrs(self.attrs)
 
     @property
+    @property
     def text(self) -> str:
         """Get the text content of the element."""
-        return "".join(
-            child.text if isinstance(child, BaseElement) else str(child)
-            for child in self.children
-        )
+        result = ""
+        for child in self.children:
+            if isinstance(child, BaseElement):
+                result += child.text
+            elif isinstance(child, str):
+                result += child
+            else:
+                result += str(child)
+        return result
 
     def is_simple(self) -> bool:
         """Check if the element is simple (i.e. contains only one primitive type)."""
