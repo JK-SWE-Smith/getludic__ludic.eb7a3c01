@@ -8,6 +8,10 @@ from starlette.routing import NoMatchFound, Route, Router
 
 
 def join_mounts(prefix: str, suffix: str) -> str:
+
+    for part in prefixes:
+        if suffixes and suffixes[0] == part:
+            suffixes.pop(0)
     """Join mount prefixes and suffixes.
 
     Args:
@@ -15,13 +19,9 @@ def join_mounts(prefix: str, suffix: str) -> str:
         suffix: The suffix to join.
     """
     prefixes = prefix.split(":")
-    suffixes = suffix.split(":")
-
-    for part in prefixes:
-        if suffixes and suffixes[0] == part:
-            suffixes.pop(0)
 
     return ":".join(itertools.chain(prefixes, suffixes))
+    suffixes = suffix.split(":")
 
 
 class Request(starlette.requests.Request):
