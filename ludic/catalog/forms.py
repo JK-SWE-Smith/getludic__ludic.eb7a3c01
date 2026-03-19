@@ -285,12 +285,8 @@ class TextAreaField(FormField[PrimitiveChildren, TextAreaFieldAttrs]):
     @override
     def render(self) -> div:
         attrs = self.attrs_for(textarea)
-        if "name" in self.attrs:
-            attrs["id"] = self.attrs["name"]
 
         elements: list[ComplexChildren] = []
-        if text := self.attrs.get("label"):
-            elements.append(self.create_label(text=text, for_=attrs.get("id", "")))
         elements.append(textarea(*self.children, **attrs))
 
         return div(*elements)
