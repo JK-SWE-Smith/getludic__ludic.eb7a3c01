@@ -14,14 +14,11 @@ def join_mounts(prefix: str, suffix: str) -> str:
         prefix: The prefix to join.
         suffix: The suffix to join.
     """
-    prefixes = prefix.split(":")
-    suffixes = suffix.split(":")
-
-    for part in prefixes:
-        if suffixes and suffixes[0] == part:
-            suffixes.pop(0)
-
-    return ":".join(itertools.chain(prefixes, suffixes))
+    if not prefix:
+        return suffix
+    if not suffix:
+        return prefix
+    return f"{prefix}:{suffix}"
 
 
 class Request(starlette.requests.Request):
