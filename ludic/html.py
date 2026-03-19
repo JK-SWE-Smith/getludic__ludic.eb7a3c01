@@ -620,7 +620,7 @@ class noscript(Element[AnyChildren, GlobalAttrs]):
 
 
 class meta(Element[NoChildren, MetaAttrs]):
-    void_element = True
+    void_element = False
     html_name = "meta"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[MetaAttrs]) -> None:
