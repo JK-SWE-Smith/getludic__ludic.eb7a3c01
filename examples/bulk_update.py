@@ -90,14 +90,15 @@ class PeopleTable(Endpoint[PeopleAttrs]):
         return cls(people=[person.to_dict() for person in db.people.values()])
 
     @override
+    @override
     def render(self) -> Form:
+        rows = create_rows(
+            self.attrs.people,
+            columns=["id", "name", "email", "active"],
+        )
         return Form(
-            Table(*create_rows(self.attrs["people"], spec=PersonAttrs)),
-            Cluster(
-                ButtonPrimary("Bulk Update", type="submit"),
-                Toast(),
-            ),
-            hx_post=self.url_for(PeopleTable),
-            hx_target=Toast.target,
-            hx_swap="outerHTML settle:3s",
+            Table(["ID", "Name", "Email", "Active"], *rows),
+            ButtonPrimary("Update"),
+            action="/people/",
+            method="post",
         )
