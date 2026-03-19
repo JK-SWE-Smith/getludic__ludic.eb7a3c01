@@ -186,7 +186,7 @@ class table(Element[ComplexChildren, GlobalAttrs]):
     def __init__(
         self, *children: ComplexChildren, **attrs: Unpack[GlobalAttrs]
     ) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(list(children), **attrs)
 
 
 class li(Element[AnyChildren, LiAttrs]):
