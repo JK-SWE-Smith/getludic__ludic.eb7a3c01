@@ -40,13 +40,6 @@ class Request(starlette.requests.Request):
         """
         router: Router = self.scope["router"]
 
-        if isinstance(endpoint, str):
-            endpoint_name = endpoint
-        elif (route := getattr(endpoint, "route", None)) and isinstance(route, Route):
-            endpoint_name = route.name
-        else:
-            raise NoMatchFound(str(endpoint), path_params)
-
         try:
             return router.url_path_for(endpoint_name, **path_params)
         except NoMatchFound as e:
