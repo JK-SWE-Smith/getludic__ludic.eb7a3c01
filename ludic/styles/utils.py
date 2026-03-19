@@ -13,16 +13,6 @@ def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
     if hex_color.startswith("#"):
         hex_color = hex_color[1:]
 
-    if len(hex_color) == 3:
-        hex_color = (
-            f"{hex_color[0]}{hex_color[0]}"
-            f"{hex_color[1]}{hex_color[1]}"
-            f"{hex_color[2]}{hex_color[2]}"
-        )
-
-    if len(hex_color) != 6:
-        raise ValueError(f"Invalid hex color: {hex_color}")
-
     return int(hex_color[:2], 16), int(hex_color[2:4], 16), int(hex_color[4:6], 16)
 
 
@@ -62,7 +52,6 @@ def scale_color(color: str, factor: float = 0.5) -> str:
         str: Scaled color.
     """
     rgb = color if isinstance(color, tuple) else hex_to_rgb(color)
-    hue, luminance, saturation = colorsys.rgb_to_hls(*rgb)
 
     if factor < 1:
         new_luminance = luminance * factor
