@@ -41,47 +41,52 @@ def index() -> Page:
 
 @app.endpoint("/people/{id}")
 class PersonRow(Endpoint[PersonAttrs]):
+
     @classmethod
     def delete(cls, id: str) -> None:
-        try:
-            db.people.pop(id)
-        except KeyError:
-            raise NotFoundError("Person not found")
+        """Delete a person from the database."""
+        if id in db.people:
+            del db.people[id]
 
     @override
     def render(self) -> TableRow:
+        """Render the person as a table row."""
         return TableRow(
             self.attrs["name"],
             self.attrs["email"],
-            "Active" if self.attrs["active"] else "Inactive",
+            "Yes" if self.attrs["active"] else "No",
             ButtonDanger(
-                "Delete", hx_delete=self.url_for(PersonRow), classes=["small"]
+                "Delete",
+                hx_delete=f"/people/{self.attrs['id']}",
             ),
         )
 
 
 @app.endpoint("/people/")
 class PeopleTable(Endpoint[PeopleAttrs]):
-    styles = {
-        "tr.htmx-swapping td": {
-            "opacity": "0",
-            "transition": "opacity 1s ease-out",
-        }
-    }
+    styles = {'tr.htmx-swapping td': {'opacity': '0', 'transition':
+        'opacity 1s ease-out'}}
 
     @classmethod
     def get(cls) -> Self:
-        return cls(people=[person.to_dict() for person in db.people.values()])
+        """TODO: Implement this function"""
+        people = list(db.people.values())
+        return cls(PeopleAttrs(people=people))
 
     @override
     def render(self) -> Table[TableHead, PersonRow]:
+        """TODO: Implement this function"""
         return Table(
-            TableHead("Name", "Email", "Active", ""),
-            *(PersonRow(**person) for person in self.attrs["people"]),
-            body_attrs=GlobalAttrs(
-                hx_confirm="Are you sure?",
-                hx_target="closest tr",
-                hx_swap="outerHTML swap:1s",
+            TableHead(
+                TableRow("Name", "Email", "Status", "Action")
             ),
-            classes=["text-align-center"],
+            *[
+                PersonRow(PersonAttrs(
+                    id=person.id,
+                    name=person.name,
+                    email=person.email,
+                    active=person.active,
+                ))
+                for person in self.attrs["people"]
+            ],
         )
