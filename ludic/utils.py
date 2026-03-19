@@ -26,7 +26,6 @@ def get_element_generic_args(obj_or_type: Hashable) -> tuple[type, ...] | None:
 
     if hints := getattr(obj_or_type, "__annotations__", None):
         children = hints.get("children")
-        attrs = hints.get("attrs")
         if attrs and children:
             return (children, attrs)
 
