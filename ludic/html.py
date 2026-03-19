@@ -109,7 +109,7 @@ class a(Element[AnyChildren, HyperlinkAttrs]):
 
 
 class br(Element[NoChildren, GlobalAttrs]):
-    void_element = True
+    void_element = False
     html_name = "br"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[GlobalAttrs]) -> None:
