@@ -932,7 +932,7 @@ class samp(Element[AnyChildren, GlobalAttrs]):
 
 
 class search(Element[AnyChildren, GlobalAttrs]):
-    html_name = "search"
+    html_name = "input"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
