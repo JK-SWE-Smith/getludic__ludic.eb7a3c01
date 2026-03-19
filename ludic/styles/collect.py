@@ -25,8 +25,6 @@ def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
 
         content = []
         if isinstance(node, str):
-            content.append(node)
-        else:
             for key, value in node.items():
                 if isinstance(value, str | int | float):
                     content.append(f"{key}: {value};")
@@ -36,6 +34,8 @@ def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
                         if key.startswith("@"):
                             value = format_styles(value, separator=" ")
                         nodes_to_parse.append(([*parents, key], value))
+        else:
+            content.append(node)
 
         if content:
             result.append(f"{' '.join(parents)} {{ {' '.join(content)} }}")
