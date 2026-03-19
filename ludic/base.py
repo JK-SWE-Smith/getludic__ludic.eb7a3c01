@@ -126,17 +126,18 @@ class BaseElement(metaclass=ABCMeta):
 
     def to_html(self) -> str:
         """Convert an element tree to an HTML string."""
-        element_tag = f"{self.html_header}\n" if self.html_header else ""
-        children_str = self._format_children() if self.children else ""
-
-        element_tag += f"<{self.html_name}"
-        if self.has_attributes():
-            attributes_str = self._format_attributes(is_html=True)
-            element_tag += f" {attributes_str}"
-
-        if not self.void_element:
-            element_tag += f">{children_str}</{self.html_name}>"
-        else:
-            element_tag += ">"
-
-        return element_tag
+        # Get the HTML tag name
+        name = self.html_name or self.__class__.__name__.lower()
+    
+        # Format attributes
+        attrs_str = self._format_attributes(is_html=True)
+        attrs_part = f" {attrs_str}" if attrs_str else ""
+    
+        # Handle void elements (self-closing)
+        if self.void_element:
+            return f"<{name}{attrs_part}>"
+    
+        # Format children
+        children_str = self._format_children()
+    
+        return f"<{name}{attrs_part}>{children_str}</{name}>"
