@@ -17,10 +17,6 @@ def join_mounts(prefix: str, suffix: str) -> str:
     prefixes = prefix.split(":")
     suffixes = suffix.split(":")
 
-    for part in prefixes:
-        if suffixes and suffixes[0] == part:
-            suffixes.pop(0)
-
     return ":".join(itertools.chain(prefixes, suffixes))
 
 
