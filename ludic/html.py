@@ -736,7 +736,7 @@ class base(Element[NoChildren, BaseAttrs]):
     html_name = "base"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[BaseAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(children, attrs)
 
 
 class bdi(Element[AnyChildren, GlobalAttrs]):
