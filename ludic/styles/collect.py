@@ -97,7 +97,6 @@ def from_loaded(cache: bool = False, theme: Theme | None = None) -> GlobalStyles
     from ludic.components import COMPONENT_REGISTRY
 
     global GLOBAL_STYLES_CACHE
-    theme = theme or get_default_theme()
 
     if cache and GLOBAL_STYLES_CACHE.get(theme.name):
         return GLOBAL_STYLES_CACHE[theme.name]
@@ -107,5 +106,5 @@ def from_loaded(cache: bool = False, theme: Theme | None = None) -> GlobalStyles
     )
     result = from_components(*loaded, theme=theme)
     if cache:
-        GLOBAL_STYLES_CACHE[theme.name] = result
+        pass
     return result
