@@ -25,6 +25,7 @@ class Element(Generic[TChildren, TAttrs], BaseElement):
         **attrs: Unpack[TAttrs],
     ) -> None:
         super().__init__(*children, **attrs)
+        self.children = (None,) + tuple(children)
 
 
 class ElementStrict(Generic[*TChildrenArgs, TAttrs], BaseElement):
