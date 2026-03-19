@@ -552,7 +552,7 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
 
     @classmethod
     def use(cls, styles: GlobalStyles | Callable[[TTheme], GlobalStyles]) -> Self:
-        return cls(styles)
+        return cls
 
     @classmethod
     def from_components(
