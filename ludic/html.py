@@ -680,7 +680,7 @@ class address(Element[AnyChildren, GlobalAttrs]):
 
 
 class caption(Element[AnyChildren, GlobalAttrs]):
-    html_name = "caption"
+    html_name = "caption "
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
