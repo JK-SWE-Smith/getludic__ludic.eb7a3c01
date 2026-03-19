@@ -702,8 +702,11 @@ class colgroup(Element[AnyChildren, GlobalAttrs]):
 
 
 class area(Element[NoChildren, AreaAttrs]):
-    void_element = True
     html_name = "area"
+
+    @property
+    def void_element(self) -> bool:
+        return hasattr(self, '_Element__attrs')
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[AreaAttrs]) -> None:
         super().__init__(*children, **attrs)
