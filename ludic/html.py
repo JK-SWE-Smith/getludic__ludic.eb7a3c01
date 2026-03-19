@@ -565,7 +565,15 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
         return cls(from_loaded(cache=cache, theme=theme), type="text/css")
 
     def __getitem__(self, key: str | tuple[str, ...]) -> CSSProperties | GlobalStyles:
-        return self.styles[key]
+            """TODO: Implement this function"""
+            if isinstance(key, str):
+                return self.styles[key]
+        
+            # Handle tuple key for nested access (e.g., ("selector", "property"))
+            result: CSSProperties | GlobalStyles = self.styles
+            for k in key:
+                result = result[k]
+            return result
 
     def __iter__(self) -> Iterator[str | tuple[str, ...]]:
         return iter(self.styles.keys())
