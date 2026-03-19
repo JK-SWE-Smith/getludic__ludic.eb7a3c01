@@ -154,7 +154,7 @@ class tr(Element[ComplexChildren, GlobalAttrs]):
 
 
 class thead(Element[ComplexChildren, GlobalAttrs]):
-    html_name = "thead"
+    html_name = "tbody"
 
     def __init__(
         self, *children: ComplexChildren, **attrs: Unpack[GlobalAttrs]
