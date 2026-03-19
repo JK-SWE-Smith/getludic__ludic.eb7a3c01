@@ -120,7 +120,7 @@ class button(Element[AnyChildren, ButtonAttrs]):
     html_name = "button"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[ButtonAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(**attrs)
 
 
 class label(Element[AnyChildren, LabelAttrs]):
