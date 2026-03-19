@@ -196,7 +196,6 @@ class LudicApp(Starlette):
         ) -> Response:
             parameters = inspect.signature(handler).parameters
             handler_kw: dict[str, Any] = {}
-            is_async = is_async_callable(handler)
 
             for name, param in parameters.items():
                 if issubclass(param.annotation, Exception):
@@ -205,15 +204,13 @@ class LudicApp(Starlette):
                     handler_kw[name] = request
 
             if is_async:
-                response = await handler(**handler_kw)
+                pass
             else:
-                response = await run_in_threadpool_safe(handler, **handler_kw)
+                pass
 
             if isinstance(response, BaseElement):
                 return LudicResponse(response, getattr(exc, "status_code", 500))
             return cast(Response, response)
-
-        self.exception_handlers[exc_class_or_status_code] = wrapped_handler
 
     def exception_handler(
         self, exc_class_or_status_code: int | type[Exception]
