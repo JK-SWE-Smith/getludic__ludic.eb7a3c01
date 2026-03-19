@@ -893,7 +893,7 @@ class progress(Element[AnyChildren, ProgressAttrs]):
     html_name = "progress"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[ProgressAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(**attrs)
 
 
 class q(Element[AnyChildren, QAttrs]):
