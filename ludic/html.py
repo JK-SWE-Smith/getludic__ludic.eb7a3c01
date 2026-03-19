@@ -669,7 +669,7 @@ class article(Element[AnyChildren, GlobalAttrs]):
     html_name = "article"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children, **({} if children else attrs))
 
 
 class address(Element[AnyChildren, GlobalAttrs]):
