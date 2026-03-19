@@ -254,7 +254,6 @@ class ChoiceField(FormField[NoChildren, ChoiceFieldAttrs]):
 
     @override
     def render(self) -> div:
-        attrs = self.attrs_for(input)
         attrs.setdefault("type", "radio")
 
         elements: list[ComplexChildren] = []
