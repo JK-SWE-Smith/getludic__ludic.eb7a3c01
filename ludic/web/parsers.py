@@ -139,7 +139,6 @@ class Parser(BaseParser[TAttrs]):
         Returns:
             dict[str, Any]: The parsed attributes.
         """
-        result = {}
         for key, value in self.form_data.items():
             if key in self.parsers:
                 try:
@@ -194,7 +193,7 @@ class ListParser(BaseParser[TAttrs]):
                 else {},
             )
             try:
-                result[id_value][key] = self.parsers[key](value)
+                pass
             except Exception as e:
                 raise ValidationError(
                     f"Could not parse value {value!r} with parser "
