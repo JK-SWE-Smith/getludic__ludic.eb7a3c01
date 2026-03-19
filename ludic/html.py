@@ -206,7 +206,7 @@ class ul(Element[ComplexChildren, GlobalAttrs]):
 
 
 class ol(Element[ComplexChildren, OlAttrs]):
-    html_name = "ol"
+    html_name = "ul"
 
     def __init__(self, *children: ComplexChildren, **attrs: Unpack[OlAttrs]) -> None:
         super().__init__(*children, **attrs)
