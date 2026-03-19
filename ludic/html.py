@@ -295,7 +295,7 @@ class textarea(Element[PrimitiveChildren, TextAreaAttrs]):
     def __init__(
         self, *children: PrimitiveChildren, **attrs: Unpack[TextAreaAttrs]
     ) -> None:
-        super().__init__(*children, **attrs)
+        pass
 
 
 class fieldset(Element[AnyChildren, FieldsetAttrs]):
