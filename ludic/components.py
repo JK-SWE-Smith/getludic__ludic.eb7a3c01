@@ -97,6 +97,18 @@ class Component(Element[TChildren, TAttrs], BaseComponent):
 
     """
 
+    def __init__(self, *args: TChildren, **attrs: TAttrs) -> None:
+        self.children: TChildren = args
+        self.attrs: TAttrs = attrs
+
+    def __getitem__(self, key: str) -> Any:
+        return self.attrs.get(key)
+
+    def get(self, key: str, default: Any = None) -> Any:
+        if key in self.attrs:
+            return self.attrs[key]
+        return default if default is not None else None
+
 
 class ComponentStrict(ElementStrict[*TChildrenArgs, TAttrs], BaseComponent):
     """Base class for strict components.
