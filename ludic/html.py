@@ -642,7 +642,7 @@ class body(Element[AnyChildren, GlobalAttrs]):
 
 
 class footer(Element[AnyChildren, GlobalAttrs]):
-    html_name = "footer"
+    html_name = "Footer"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
