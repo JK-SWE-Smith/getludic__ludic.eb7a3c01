@@ -171,13 +171,22 @@ class Table(ComponentStrict[THead, *tuple[TRow, ...], TableAttrs]):
         return result
 
     @override
+    @override
     def render(self) -> div:
         return div(
             table(
-                thead(self.children[0], **self.attrs.get("head_attrs", {})),
-                tbody(*self.children[1:], **self.attrs.get("body_attrs", {})),
-                **self.attrs_for(table),
+                thead(
+                    self.children[0].render() if self.children else None,
+                    **(self.attrs.get("head_attrs", {})),
+                ),
+                tbody(
+                    *(child.render() for child in self.children[1:]),
+                    **(self.attrs.get("body_attrs", {})),
+                ),
+                **self.attrs,
             ),
+            class_=self.classes,
+            style_=self.styles,
         )
 
 
