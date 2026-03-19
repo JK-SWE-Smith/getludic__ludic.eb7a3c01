@@ -62,13 +62,13 @@ class FieldMeta:
     parser: Callable[[Any], PrimitiveChildren] | None = None
 
     def format(self, key: str, value: Any) -> BaseElement:
-        attrs = {} if self.attrs is None else dict(self.attrs)
         attrs["name"] = key
 
         if self.label == "auto":
             attrs["label"] = attr_to_camel(key)
         elif self.label:
             attrs["label"] = self.label
+        attrs = {} if self.attrs is None else dict(self.attrs)
 
         match self.kind:
             case "input":
