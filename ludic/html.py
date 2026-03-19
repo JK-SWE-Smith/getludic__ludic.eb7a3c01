@@ -691,6 +691,8 @@ class col(Element[NoChildren, ColAttrs]):
     html_name = "col"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[ColAttrs]) -> None:
+        if not children:
+            attrs = {}
         super().__init__(*children, **attrs)
 
 
