@@ -182,4 +182,5 @@ class LudicResponse(HTMLResponse):
     """Response class for Ludic components."""
 
     def render(self, content: BaseElement) -> bytes:
-        return content.to_html().encode("utf-8")
+            """TODO: Implement this function"""
+            return content.render().encode("utf-8")
