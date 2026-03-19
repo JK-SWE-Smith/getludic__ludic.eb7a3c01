@@ -782,7 +782,7 @@ class details(Element[AnyChildren, DetailsAttrs]):
 
 
 class dfn(Element[AnyChildren, GlobalAttrs]):
-    html_name = "dfn"
+    html_name = "dfn "
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
