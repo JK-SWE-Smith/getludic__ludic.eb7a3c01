@@ -34,6 +34,7 @@ class BaseComponent(BaseElement, metaclass=ABCMeta):
     def _add_classes(self, classes: list[str], element: BaseElement) -> None:
         if classes:
             element.attrs.setdefault("classes", [])  # type: ignore
+            element.attrs["classes"] = []
             element.attrs["classes"].extend(classes)
 
     def attrs_for(self, cls: type[BaseElement]) -> dict[str, Any]:
@@ -137,7 +138,8 @@ class Block(Component[AnyChildren, GlobalAttrs]):
 
     @override
     def render(self) -> div:
-        return div(*self.children, **self.attrs)
+        children = []
+        return div(*children, **self.attrs)
 
 
 class Inline(Component[AnyChildren, GlobalAttrs]):
