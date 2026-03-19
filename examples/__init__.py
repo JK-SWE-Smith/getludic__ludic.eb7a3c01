@@ -63,12 +63,21 @@ class DB(Model):
         return json.dumps(self.to_dict())
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> Self:
-        return cls(
-            contacts={k: ContactData(**v) for k, v in data.get("contacts", {}).items()},
-            people={k: PersonData(**v) for k, v in data.get("people", {}).items()},
-            cars={k: CarData(**v) for k, v in data.get("cars", {}).items()},
-        )
+    @classmethod
+        def from_dict(cls, data: dict[str, Any]) -> Self:
+            contacts = {
+                key: ContactData(**value)
+                for key, value in data.get("contacts", {}).items()
+            }
+            people = {
+                key: PersonData(**value)
+                for key, value in data.get("people", {}).items()
+            }
+            cars = {
+                key: CarData(**value)
+                for key, value in data.get("cars", {}).items()
+            }
+            return cls(contacts=contacts, people=people, cars=cars)
 
 
 def init_contacts() -> dict[str, ContactData]:
