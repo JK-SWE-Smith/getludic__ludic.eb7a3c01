@@ -857,7 +857,7 @@ class meter(Element[AnyChildren, MeterAttrs]):
     html_name = "meter"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[MeterAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children, attrs)
 
 
 class nav(Element[AnyChildren, GlobalAttrs]):
