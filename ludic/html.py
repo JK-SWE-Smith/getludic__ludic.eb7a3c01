@@ -804,7 +804,7 @@ class embed(Element[NoChildren, EmbedAttrs]):
 
 
 class figcaption(Element[AnyChildren, GlobalAttrs]):
-    html_name = "figcaption"
+    html_name = "figure_caption"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
