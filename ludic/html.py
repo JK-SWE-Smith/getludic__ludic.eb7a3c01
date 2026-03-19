@@ -352,7 +352,7 @@ class polyline(Element[AnyChildren, PolylineAttrs]):
     html_name = "polyline"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[PolylineAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(**attrs)
 
 
 class b(Element[AnyChildren, GlobalAttrs]):
