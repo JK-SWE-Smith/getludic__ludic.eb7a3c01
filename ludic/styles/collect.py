@@ -20,26 +20,6 @@ def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
         tuple[list[str], str | Mapping[str | tuple[str, ...], Any]]
     ] = [([], styles)]
 
-    while nodes_to_parse:
-        parents, node = nodes_to_parse.pop(0)
-
-        content = []
-        if isinstance(node, str):
-            content.append(node)
-        else:
-            for key, value in node.items():
-                if isinstance(value, str | int | float):
-                    content.append(f"{key}: {value};")
-                elif isinstance(value, Mapping):
-                    keys = (key,) if isinstance(key, str | int | float) else key
-                    for key in keys:
-                        if key.startswith("@"):
-                            value = format_styles(value, separator=" ")
-                        nodes_to_parse.append(([*parents, key], value))
-
-        if content:
-            result.append(f"{' '.join(parents)} {{ {' '.join(content)} }}")
-
     return separator.join(result)
 
 
