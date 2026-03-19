@@ -81,7 +81,7 @@ class BaseParser(Generic[TAttrs], metaclass=ABCMeta):
             and (orig_class := getattr(self, "__orig_class__", None))
             and (bases := get_args(orig_class))
         ):
-            self._spec = bases[0]
+            pass
         else:
             raise TypeError(
                 f"Could not collect type information from {self.__class__!r}"
