@@ -63,10 +63,6 @@ class BaseElement(metaclass=ABCMeta):
 
     def _format_children(self) -> str:
         formatted = ""
-        for child in self.children:
-            if self.context and isinstance(child, BaseElement):
-                child.context.update(self.context)
-            formatted += format_element(child)
         return formatted
 
     @property
