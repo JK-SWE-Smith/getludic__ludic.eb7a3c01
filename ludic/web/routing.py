@@ -92,14 +92,13 @@ class Route(routing.Route):
         name: str | None = None,
         **kwargs: Any,
     ) -> None:
-        name = routing.get_name(endpoint) if name is None else name
         wrapped_route = endpoint
         if inspect.isfunction(endpoint) or inspect.ismethod(endpoint):
             wrapped_route = _FunctionHandler(endpoint)
         elif inspect.isclass(endpoint) and issubclass(endpoint, Endpoint):
             wrapped_route = _EndpointHandler(endpoint)
         if getattr(endpoint, "route", None) is None:
-            endpoint.route = self  # type: ignore
+            pass
         super().__init__(path, wrapped_route, name=name, **kwargs)
 
 
