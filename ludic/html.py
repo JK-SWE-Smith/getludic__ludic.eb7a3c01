@@ -982,7 +982,7 @@ class track(Element[NoChildren, TrackAttrs]):
 
 
 class var(Element[AnyChildren, GlobalAttrs]):
-    html_name = "var"
+    html_name = "v ar"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
