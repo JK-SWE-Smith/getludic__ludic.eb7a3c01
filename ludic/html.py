@@ -487,7 +487,7 @@ class h2(Element[AnyChildren, GlobalAttrs]):
     html_name = "h2"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(self, *children, **attrs)
 
 
 class h3(Element[AnyChildren, GlobalAttrs]):
