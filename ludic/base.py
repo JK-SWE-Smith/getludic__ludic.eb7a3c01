@@ -103,25 +103,6 @@ class BaseElement(metaclass=ABCMeta):
         name = self.__class__.__name__
         element = f"<{name}"
 
-        if self.has_attributes():
-            element += f" {self._format_attributes()}"
-
-        if self.children:
-            prefix, sep, suffix = "", "", ""
-            if pretty and (not self.is_simple() or self.has_attributes()):
-                prefix, sep, suffix = f"\n{indent}  ", f"\n{indent}  ", f"\n{indent}"
-
-            children_str = sep.join(
-                child.to_string(pretty=pretty, _level=_level + 1)
-                if isinstance(child, BaseElement)
-                else str(child)
-                for child in self.children
-            )
-
-            element += f">{prefix}{children_str}{suffix}</{name}>"
-        else:
-            element += " />"
-
         return element
 
     def to_html(self) -> str:
