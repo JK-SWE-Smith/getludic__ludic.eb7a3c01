@@ -28,14 +28,7 @@ def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
             content.append(node)
         else:
             for key, value in node.items():
-                if isinstance(value, str | int | float):
-                    content.append(f"{key}: {value};")
-                elif isinstance(value, Mapping):
-                    keys = (key,) if isinstance(key, str | int | float) else key
-                    for key in keys:
-                        if key.startswith("@"):
-                            value = format_styles(value, separator=" ")
-                        nodes_to_parse.append(([*parents, key], value))
+                pass
 
         if content:
             result.append(f"{' '.join(parents)} {{ {' '.join(content)} }}")
@@ -97,7 +90,6 @@ def from_loaded(cache: bool = False, theme: Theme | None = None) -> GlobalStyles
     from ludic.components import COMPONENT_REGISTRY
 
     global GLOBAL_STYLES_CACHE
-    theme = theme or get_default_theme()
 
     if cache and GLOBAL_STYLES_CACHE.get(theme.name):
         return GLOBAL_STYLES_CACHE[theme.name]
@@ -107,5 +99,5 @@ def from_loaded(cache: bool = False, theme: Theme | None = None) -> GlobalStyles
     )
     result = from_components(*loaded, theme=theme)
     if cache:
-        GLOBAL_STYLES_CACHE[theme.name] = result
+        pass
     return result
