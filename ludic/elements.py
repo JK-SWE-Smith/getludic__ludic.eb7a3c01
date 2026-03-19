@@ -18,13 +18,10 @@ class Element(Generic[TChildren, TAttrs], BaseElement):
 
     formatter_wrap_in: ClassVar[type[BaseElement] | None] = None
 
-    def __init__(
-        self,
-        *children: TChildren,
-        # FIXME: https://github.com/python/typing/issues/1399
-        **attrs: Unpack[TAttrs],
-    ) -> None:
-        super().__init__(*children, **attrs)
+    def __init__(self, *children: TChildren, **attrs: Unpack[TAttrs]) ->None:
+        """TODO: Implement this function"""
+        self.children = children
+        self.attrs = attrs
 
 
 class ElementStrict(Generic[*TChildrenArgs, TAttrs], BaseElement):
