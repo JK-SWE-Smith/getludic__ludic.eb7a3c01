@@ -139,7 +139,6 @@ class Parser(BaseParser[TAttrs]):
         Returns:
             dict[str, Any]: The parsed attributes.
         """
-        result = {}
         for key, value in self.form_data.items():
             if key in self.parsers:
                 try:
