@@ -588,8 +588,6 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
 
     def to_html(self) -> str:
         attributes = ""
-        if formatted_attrs := self._format_attributes():
-            attributes = f" {formatted_attrs}"
 
         if isinstance(self.children[0], str):
             css_styles = self.children[0]
@@ -600,7 +598,7 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
             f"<{self.html_name}{attributes}>\n"
             f"{css_styles}\n"
             f"</{self.html_name}>"
-        )  # fmt: off
+        )
 
 
 class script(Element[PrimitiveChildren, ScriptAttrs]):
