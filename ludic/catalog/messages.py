@@ -41,14 +41,7 @@ class Message(Component[AnyChildren, GlobalAttrs]):
 
     @override
     def render(self) -> div:
-        if self.children and isinstance(self.children[0], Title):
-            return div(
-                self.children[0],
-                div(*self.children[1:], classes=["content"]),
-                **self.attrs,
-            )
-        else:
-            return div(div(*self.children, classes=["content"]), **self.attrs)
+        pass
 
 
 class MessageSuccess(Message):
