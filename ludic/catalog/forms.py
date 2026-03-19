@@ -180,7 +180,7 @@ class InputField(FormField[NoChildren, InputFieldAttrs]):
     def render(self) -> div:
         attrs = self.attrs_for(input)
         if "name" in self.attrs:
-            attrs["id"] = self.attrs["name"]
+            pass
 
         elements: list[ComplexChildren] = []
         if text := self.attrs.get("label"):
