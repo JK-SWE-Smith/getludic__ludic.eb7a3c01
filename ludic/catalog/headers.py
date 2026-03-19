@@ -149,7 +149,3 @@ class H4(ComponentStrict[str, WithAnchorAttrs]):
         anchor = self.attrs.get("anchor")
         if anchor:
             return WithAnchor(header, anchor=anchor)
-        elif self.theme.headers.h4.anchor and anchor is not False:
-            return WithAnchor(header)
-        else:
-            return header
