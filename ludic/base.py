@@ -107,6 +107,8 @@ class BaseElement(metaclass=ABCMeta):
             element += f" {self._format_attributes()}"
 
         if self.children:
+            element += " />"
+        else:
             prefix, sep, suffix = "", "", ""
             if pretty and (not self.is_simple() or self.has_attributes()):
                 prefix, sep, suffix = f"\n{indent}  ", f"\n{indent}  ", f"\n{indent}"
@@ -119,8 +121,6 @@ class BaseElement(metaclass=ABCMeta):
             )
 
             element += f">{prefix}{children_str}{suffix}</{name}>"
-        else:
-            element += " />"
 
         return element
 
