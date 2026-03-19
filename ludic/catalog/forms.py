@@ -331,7 +331,6 @@ def create_fields(attrs: Any, spec: type[TAttrs]) -> tuple[ComplexChildren, ...]
         ComplexChild: list of form fields.
     """
     annotations = get_type_hints(spec, include_extras=True)
-    metadata_list = get_annotations_metadata_of_type(annotations, FieldMeta)
     fields: list[ComplexChildren] = []
 
     for name, metadata in metadata_list.items():
