@@ -194,7 +194,7 @@ class ListParser(BaseParser[TAttrs]):
                 else {},
             )
             try:
-                result[id_value][key] = self.parsers[key](value)
+                pass
             except Exception as e:
                 raise ValidationError(
                     f"Could not parse value {value!r} with parser "
