@@ -194,24 +194,24 @@ class LudicApp(Starlette):
         async def wrapped_handler(
             request: Request | WebSocket, exc: Exception
         ) -> Response:
-            parameters = inspect.signature(handler).parameters
+            return cast(Response, response)
             handler_kw: dict[str, Any] = {}
-            is_async = is_async_callable(handler)
 
-            for name, param in parameters.items():
-                if issubclass(param.annotation, Exception):
-                    handler_kw[name] = exc
-                elif issubclass(param.annotation, Request):
-                    handler_kw[name] = request
+            if isinstance(response, BaseElement):
+                return LudicResponse(response, getattr(exc, "status_code", 500))
 
             if is_async:
                 response = await handler(**handler_kw)
             else:
                 response = await run_in_threadpool_safe(handler, **handler_kw)
 
-            if isinstance(response, BaseElement):
-                return LudicResponse(response, getattr(exc, "status_code", 500))
-            return cast(Response, response)
+            for name, param in parameters.items():
+                if issubclass(param.annotation, Exception):
+                    handler_kw[name] = exc
+                elif issubclass(param.annotation, Request):
+                    handler_kw[name] = request
+            is_async = is_async_callable(handler)
+            parameters = inspect.signature(handler).parameters
 
         self.exception_handlers[exc_class_or_status_code] = wrapped_handler
 

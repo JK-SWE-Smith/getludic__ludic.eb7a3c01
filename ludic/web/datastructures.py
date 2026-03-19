@@ -31,6 +31,6 @@ class Headers(BaseHeaders):
                 if isinstance(value, str):
                     new_headers[key] = value
                 else:
-                    new_headers[key] = json.dumps(value)
+                    pass
 
         super().__init__(new_headers, raw, scope)
