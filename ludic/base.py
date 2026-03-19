@@ -90,7 +90,7 @@ class BaseElement(metaclass=ABCMeta):
         """Check if the element has any attributes."""
         return bool(self.attrs)
 
-    def to_string(self, pretty: bool = True, _level: int = 0) -> str:
+    def to_string(self, pretty: bool=True, _level: int=0) ->str:
         """Convert the element tree to a string representation.
 
         Args:
@@ -99,30 +99,31 @@ class BaseElement(metaclass=ABCMeta):
         Returns:
             str: The string representation of the element tree.
         """
-        indent = "  " * _level if pretty else ""
-        name = self.__class__.__name__
-        element = f"<{name}"
-
-        if self.has_attributes():
-            element += f" {self._format_attributes()}"
-
-        if self.children:
-            prefix, sep, suffix = "", "", ""
-            if pretty and (not self.is_simple() or self.has_attributes()):
-                prefix, sep, suffix = f"\n{indent}  ", f"\n{indent}  ", f"\n{indent}"
-
-            children_str = sep.join(
-                child.to_string(pretty=pretty, _level=_level + 1)
-                if isinstance(child, BaseElement)
-                else str(child)
-                for child in self.children
-            )
-
-            element += f">{prefix}{children_str}{suffix}</{name}>"
+        indent = "    " * _level if pretty else ""
+        next_indent = "    " * (_level + 1) if pretty else ""
+    
+        # Format the element name and attributes
+        attrs_str = self._format_attributes()
+        if attrs_str:
+            result = f"{self.__class__.__name__}({attrs_str})"
         else:
-            element += " />"
-
-        return element
+            result = f"{self.__class__.__name__}()"
+    
+        # Add children
+        if self.children:
+            result += "[\n"
+            for i, child in enumerate(self.children):
+                if isinstance(child, BaseElement):
+                    result += next_indent + child.to_string(pretty, _level + 1)
+                else:
+                    result += next_indent + repr(child)
+                if i < len(self.children) - 1:
+                    result += ",\n"
+            result += "\n" + indent + "]"
+        else:
+            result += "[]"
+    
+        return result
 
     def to_html(self) -> str:
         """Convert an element tree to an HTML string."""
