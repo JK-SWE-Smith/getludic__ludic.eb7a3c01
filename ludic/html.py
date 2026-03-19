@@ -105,7 +105,7 @@ class a(Element[AnyChildren, HyperlinkAttrs]):
     html_name = "a"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[HyperlinkAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*(children,), **attrs)
 
 
 class br(Element[NoChildren, GlobalAttrs]):
