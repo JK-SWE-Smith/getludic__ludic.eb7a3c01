@@ -21,14 +21,6 @@ class BaseElement(metaclass=ABCMeta):
         self.context = {}
         # Process t-string templates in children
         processed_children: list[Any] = []
-        for child in children:
-            if isinstance(child, Template):
-                # Process t-string template
-                processed_children.extend(
-                    process_template(child, wrap_in=self.template_wrap_in)
-                )
-            else:
-                processed_children.append(child)
         self.children = tuple(processed_children)
         self.attrs = attrs
 
