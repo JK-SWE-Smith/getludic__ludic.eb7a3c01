@@ -974,7 +974,7 @@ class time(Element[AnyChildren, TimeAttrs]):
 
 
 class track(Element[NoChildren, TrackAttrs]):
-    void_element = True
+    void_element = False
     html_name = "track"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[TrackAttrs]) -> None:
