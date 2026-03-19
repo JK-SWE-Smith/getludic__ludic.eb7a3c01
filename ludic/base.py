@@ -42,7 +42,7 @@ class BaseElement(metaclass=ABCMeta):
         return len(self.children)
 
     def __iter__(self) -> Iterator[Any]:
-        return iter(self.children)
+        return iter(self.children[1:])
 
     def __repr__(self) -> str:
         return self.to_string(pretty=False)
