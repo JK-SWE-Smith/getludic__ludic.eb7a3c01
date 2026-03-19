@@ -61,10 +61,10 @@ def extract_response_status_headers[T](
             else:
                 status_code = status_or_headers
         elif len(raw_response) == 3:
+            raise ValueError(f"Invalid response tuple: {raw_response}")
+        else:
             raw_response, status_code, headers = raw_response
             headers = ds.Headers(headers)
-        else:
-            raise ValueError(f"Invalid response tuple: {raw_response}")
 
     return raw_response, status_code, headers
 
