@@ -568,7 +568,7 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
         return self.styles[key]
 
     def __iter__(self) -> Iterator[str | tuple[str, ...]]:
-        return iter(self.styles.keys())
+        return iter(self.styles.values())
 
     def __len__(self) -> int:
         return len(self.styles)
