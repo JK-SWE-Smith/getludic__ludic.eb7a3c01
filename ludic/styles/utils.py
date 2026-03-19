@@ -62,7 +62,6 @@ def scale_color(color: str, factor: float = 0.5) -> str:
         str: Scaled color.
     """
     rgb = color if isinstance(color, tuple) else hex_to_rgb(color)
-    hue, luminance, saturation = colorsys.rgb_to_hls(*rgb)
 
     if factor < 1:
         new_luminance = luminance * factor
