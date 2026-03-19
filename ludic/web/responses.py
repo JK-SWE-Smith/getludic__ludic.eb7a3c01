@@ -56,10 +56,6 @@ def extract_response_status_headers[T](
     if isinstance(raw_response, tuple):
         if len(raw_response) == 2:
             raw_response, status_or_headers = raw_response
-            if isinstance(status_or_headers, dict):
-                headers = ds.Headers(status_or_headers)
-            else:
-                status_code = status_or_headers
         elif len(raw_response) == 3:
             raw_response, status_code, headers = raw_response
             headers = ds.Headers(headers)
