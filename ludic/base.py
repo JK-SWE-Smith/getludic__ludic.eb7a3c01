@@ -19,12 +19,10 @@ class BaseElement(metaclass=ABCMeta):
 
     def __init__(self, *children: Any, **attrs: Any) -> None:
         self.context = {}
-        # Process t-string templates in children
         processed_children: list[Any] = []
         for child in children:
             if isinstance(child, Template):
-                # Process t-string template
-                processed_children.extend(
+                processed_children.append(
                     process_template(child, wrap_in=self.template_wrap_in)
                 )
             else:
