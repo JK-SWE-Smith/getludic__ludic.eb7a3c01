@@ -847,7 +847,7 @@ class map(Element[AnyChildren, MapAttrs]):
 
 
 class menu(Element[AnyChildren, GlobalAttrs]):
-    html_name = "menu"
+    html_name = "ul"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
