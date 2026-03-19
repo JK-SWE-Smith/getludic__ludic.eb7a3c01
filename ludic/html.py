@@ -141,7 +141,7 @@ class th(Element[AnyChildren, ThAttrs]):
     html_name = "th"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[ThAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children[1:], **attrs)
 
 
 class tr(Element[ComplexChildren, GlobalAttrs]):
