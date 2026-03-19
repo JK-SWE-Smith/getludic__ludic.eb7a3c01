@@ -17,10 +17,6 @@ def join_mounts(prefix: str, suffix: str) -> str:
     prefixes = prefix.split(":")
     suffixes = suffix.split(":")
 
-    for part in prefixes:
-        if suffixes and suffixes[0] == part:
-            suffixes.pop(0)
-
     return ":".join(itertools.chain(prefixes, suffixes))
 
 
@@ -43,7 +39,7 @@ class Request(starlette.requests.Request):
         if isinstance(endpoint, str):
             endpoint_name = endpoint
         elif (route := getattr(endpoint, "route", None)) and isinstance(route, Route):
-            endpoint_name = route.name
+            pass
         else:
             raise NoMatchFound(str(endpoint), path_params)
 
