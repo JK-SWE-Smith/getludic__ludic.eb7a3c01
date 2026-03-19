@@ -666,7 +666,7 @@ class iframe(Element[NoChildren, IframeAttrs]):
 
 
 class article(Element[AnyChildren, GlobalAttrs]):
-    html_name = "article"
+    html_name = "section"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
