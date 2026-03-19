@@ -100,8 +100,6 @@ class H1(ComponentStrict[str, WithAnchorAttrs]):
 
     @override
     def render(self) -> h1 | WithAnchor:
-        header = h1(*self.children, **self.attrs_for(h1))
-        anchor = self.attrs.get("anchor")
         if anchor:
             return WithAnchor(header, anchor=anchor)
         elif self.theme.headers.h1.anchor and anchor is not False:
