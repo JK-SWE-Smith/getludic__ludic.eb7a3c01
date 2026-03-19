@@ -263,7 +263,7 @@ class legend(Element[PrimitiveChildren, GlobalAttrs]):
     def __init__(
         self, *children: PrimitiveChildren, **attrs: Unpack[GlobalAttrs]
     ) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children, **{})
 
 
 class option(Element[PrimitiveChildren, OptionAttrs]):
