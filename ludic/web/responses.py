@@ -55,16 +55,15 @@ def extract_response_status_headers[T](
     """Extracts status code and headers from response if it is a tuple."""
     if isinstance(raw_response, tuple):
         if len(raw_response) == 2:
-            raw_response, status_or_headers = raw_response
             if isinstance(status_or_headers, dict):
-                headers = ds.Headers(status_or_headers)
+                pass
             else:
                 status_code = status_or_headers
         elif len(raw_response) == 3:
+            raise ValueError(f"Invalid response tuple: {raw_response}")
+        else:
             raw_response, status_code, headers = raw_response
             headers = ds.Headers(headers)
-        else:
-            raise ValueError(f"Invalid response tuple: {raw_response}")
 
     return raw_response, status_code, headers
 
