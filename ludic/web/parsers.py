@@ -140,15 +140,6 @@ class Parser(BaseParser[TAttrs]):
             dict[str, Any]: The parsed attributes.
         """
         result = {}
-        for key, value in self.form_data.items():
-            if key in self.parsers:
-                try:
-                    result[key] = self.parsers[key](value)
-                except Exception as e:
-                    raise ValidationError(
-                        f"Could not parse value {value!r} with parser "
-                        f"{self.parsers[key]!r}."
-                    ) from e
         return result
 
     @override
