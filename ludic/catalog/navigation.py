@@ -57,22 +57,14 @@ class NavItem(Component[PrimitiveChildren, NavItemAttrs]):
 
     @override
     def render(self) -> li:
-        self.attrs.setdefault("classes", [])
-
-        if self.attrs.pop("active_subsection", False):
-            self.attrs["classes"].append("active-subsection")
-
-        if self.attrs.pop("active", False):
-            self.attrs["classes"].append("active")
-
+        """TODO: Implement this function"""
+        classes = ["nav-item"]
+        if self.attrs.get("active_subsection"):
+            classes.append("active-subsection")
+    
         return li(
-            ButtonLink(
-                self.children[0],
-                to=self.attrs["to"],
-                external=False,
-                classes=["small"] if "subsection" in self.attrs["classes"] else [],
-            ),
-            **self.attrs_for(li),
+            ButtonLink(*self.children, to=self.attrs["to"]),
+            classes=classes,
         )
 
 
