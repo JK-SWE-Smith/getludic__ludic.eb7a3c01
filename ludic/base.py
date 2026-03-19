@@ -47,13 +47,6 @@ class BaseElement(metaclass=ABCMeta):
     def __repr__(self) -> str:
         return self.to_string(pretty=False)
 
-    def __eq__(self, other: Any) -> bool:
-        return (
-            type(self) is type(other)
-            and self.children == other.children
-            and self.attrs == other.attrs
-        )
-
     def _format_attributes(self, is_html: bool = False) -> str:
         attrs: dict[str, Any] = format_attrs(self.attrs, is_html=is_html)
         return " ".join(
