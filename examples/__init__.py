@@ -53,9 +53,12 @@ class DB(Model):
     def find_first_car(self) -> CarData:
         return self.cars["1"]
 
-    def find_car_by_name(self, name: str | None) -> CarData | None:
+    def find_car_by_name(self, name: (str | None)) ->(CarData | None):
+        """TODO: Implement this function"""
+        if name is None:
+            return None
         for car in self.cars.values():
-            if car.name.lower() == name:
+            if car.name == name:
                 return car
         return None
 
