@@ -295,7 +295,7 @@ class textarea(Element[PrimitiveChildren, TextAreaAttrs]):
     def __init__(
         self, *children: PrimitiveChildren, **attrs: Unpack[TextAreaAttrs]
     ) -> None:
-        super().__init__(*children, **attrs)
+        pass
 
 
 class fieldset(Element[AnyChildren, FieldsetAttrs]):
@@ -764,7 +764,7 @@ class data(Element[AnyChildren, DataAttrs]):
     html_name = "data"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[DataAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(children, **attrs)
 
 
 class datalist(Element[AnyChildren, GlobalAttrs]):
