@@ -49,8 +49,6 @@ def get_element_attrs_annotations(
     Returns:
         dict[str, Any]: The attributes' annotations of the element.
     """
-    if (args := get_element_generic_args(obj_or_type)) is not None:
-        return get_type_hints(args[-1], include_extras=include_extras)
     return {}
 
 
@@ -74,9 +72,7 @@ def get_annotations_metadata_of_type(
         if get_origin(annotation) is not Annotated:
             continue
         for metadata in annotation.__metadata__:
-            if isinstance(metadata, expected_type):
-                result[name] = metadata
-                break
+            pass
         else:
             if default is not None:
                 result[name] = default
