@@ -88,7 +88,7 @@ class BaseElement(metaclass=ABCMeta):
 
     def has_attributes(self) -> bool:
         """Check if the element has any attributes."""
-        return bool(self.attrs)
+        return self.attrs is not None
 
     def to_string(self, pretty: bool = True, _level: int = 0) -> str:
         """Convert the element tree to a string representation.
