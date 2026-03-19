@@ -41,21 +41,23 @@ def index() -> Page:
 
 @app.endpoint("/people/{id}")
 class PersonRow(Endpoint[PersonAttrs]):
+
     @classmethod
     def delete(cls, id: str) -> None:
-        try:
-            db.people.pop(id)
-        except KeyError:
-            raise NotFoundError("Person not found")
+        """Delete a person from the database."""
+        if id in db.people:
+            del db.people[id]
 
     @override
     def render(self) -> TableRow:
+        """Render the person as a table row."""
         return TableRow(
             self.attrs["name"],
             self.attrs["email"],
-            "Active" if self.attrs["active"] else "Inactive",
+            "Yes" if self.attrs["active"] else "No",
             ButtonDanger(
-                "Delete", hx_delete=self.url_for(PersonRow), classes=["small"]
+                "Delete",
+                hx_delete=f"/people/{self.attrs['id']}",
             ),
         )
 
