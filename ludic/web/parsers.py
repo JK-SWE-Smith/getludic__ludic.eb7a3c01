@@ -74,25 +74,25 @@ class BaseParser(Generic[TAttrs], metaclass=ABCMeta):
             self._spec = spec
 
     def _load_meta(self) -> None:
-        # This method cannot be part of __init__ as the __orig_class__
-        # is not present at that time.
-        if (
-            not hasattr(self, "_spec")
-            and (orig_class := getattr(self, "__orig_class__", None))
-            and (bases := get_args(orig_class))
-        ):
-            self._spec = bases[0]
-        else:
-            raise TypeError(
-                f"Could not collect type information from {self.__class__!r}"
-            )
-
-        hints = get_type_hints(self._spec, include_extras=True)
-        self._parsers = get_annotations_metadata_of_type(
-            hints,
-            Callable,  # type: ignore
-            default=str,
-        )
+        """Load metadata from the type annotation."""
+        # Get the TAttrs type from the class's generic base
+        args = get_args(self.__class__.__orig_bases__[0])
+        if not args:
+            return
+    
+        attrs_type = args[0]
+    
+        # Get metadata from type annotations
+        metadata = get_annotations_metadata_of_type(attrs_type)
+    
+        # Set the spec type
+        self._spec = attrs_type
+    
+        # Build parsers dictionary from metadata
+        self._parsers = {}
+        for attr_name, attr_metadata in metadata.items():
+            if hasattr(attr_metadata, "parser") and attr_metadata.parser is not None:
+                self._parsers[attr_name] = attr_metadata.parser
 
     def _validate(self, attrs: dict[str, Any]) -> TAttrs:
         try:
@@ -142,13 +142,7 @@ class Parser(BaseParser[TAttrs]):
         result = {}
         for key, value in self.form_data.items():
             if key in self.parsers:
-                try:
-                    result[key] = self.parsers[key](value)
-                except Exception as e:
-                    raise ValidationError(
-                        f"Could not parse value {value!r} with parser "
-                        f"{self.parsers[key]!r}."
-                    ) from e
+                pass
         return result
 
     @override
