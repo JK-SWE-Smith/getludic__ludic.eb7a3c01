@@ -580,7 +580,7 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
         elif callable(self.children[0]):
             return self.children[0](self.context["theme"])
         else:
-            return self.children[0]
+            return self.children
 
     @styles.setter
     def styles(self, value: GlobalStyles) -> None:
@@ -591,8 +591,8 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
         if formatted_attrs := self._format_attributes():
             attributes = f" {formatted_attrs}"
 
-        if isinstance(self.children[0], str):
-            css_styles = self.children[0]
+        if isinstance(self.children, str):
+            css_styles = self.children
         else:
             css_styles = format_styles(self.styles)
 
@@ -600,7 +600,7 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
             f"<{self.html_name}{attributes}>\n"
             f"{css_styles}\n"
             f"</{self.html_name}>"
-        )  # fmt: off
+        )
 
 
 class script(Element[PrimitiveChildren, ScriptAttrs]):
