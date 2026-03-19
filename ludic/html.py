@@ -422,7 +422,7 @@ class header(Element[AnyChildren, GlobalAttrs]):
     html_name = "header"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(children, **attrs)
 
 
 class big(Element[AnyChildren, GlobalAttrs]):
