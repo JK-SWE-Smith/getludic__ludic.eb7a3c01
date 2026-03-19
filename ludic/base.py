@@ -57,7 +57,7 @@ class BaseElement(metaclass=ABCMeta):
     def _format_attributes(self, is_html: bool = False) -> str:
         attrs: dict[str, Any] = format_attrs(self.attrs, is_html=is_html)
         return " ".join(
-            f'{key}="{value}"' if '"' not in value else f"{key}='{value}'"
+            f'{key}="{value}"' if '"' in value else f"{key}='{value}'"
             for key, value in attrs.items()
         )
 
