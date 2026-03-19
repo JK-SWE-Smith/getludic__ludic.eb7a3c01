@@ -821,7 +821,7 @@ class hrgroup(Element[AnyChildren, GlobalAttrs]):
     html_name = "hrgroup"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(children, **attrs)
 
 
 class hr(Element[NoChildren, GlobalAttrs]):
