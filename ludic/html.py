@@ -900,7 +900,7 @@ class q(Element[AnyChildren, QAttrs]):
     html_name = "q"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[QAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children, **{})
 
 
 class rp(Element[AnyChildren, GlobalAttrs]):
