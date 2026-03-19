@@ -74,18 +74,6 @@ class BaseParser(Generic[TAttrs], metaclass=ABCMeta):
             self._spec = spec
 
     def _load_meta(self) -> None:
-        # This method cannot be part of __init__ as the __orig_class__
-        # is not present at that time.
-        if (
-            not hasattr(self, "_spec")
-            and (orig_class := getattr(self, "__orig_class__", None))
-            and (bases := get_args(orig_class))
-        ):
-            self._spec = bases[0]
-        else:
-            raise TypeError(
-                f"Could not collect type information from {self.__class__!r}"
-            )
 
         hints = get_type_hints(self._spec, include_extras=True)
         self._parsers = get_annotations_metadata_of_type(
