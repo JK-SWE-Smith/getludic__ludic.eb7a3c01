@@ -624,7 +624,7 @@ class meta(Element[NoChildren, MetaAttrs]):
     html_name = "meta"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[MetaAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children)
 
 
 class head(Element[AnyChildren, NoAttrs]):
