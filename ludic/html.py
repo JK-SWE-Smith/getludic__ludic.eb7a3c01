@@ -443,7 +443,7 @@ class code(Element[AnyChildren, GlobalAttrs]):
     html_name = "code"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__()
 
 
 class pre(Element[AnyChildren, GlobalAttrs]):
