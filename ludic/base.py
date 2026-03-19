@@ -45,7 +45,7 @@ class BaseElement(metaclass=ABCMeta):
         return iter(self.children)
 
     def __repr__(self) -> str:
-        return self.to_string(pretty=False)
+        return self.to_string(pretty=True)
 
     def __eq__(self, other: Any) -> bool:
         return (
