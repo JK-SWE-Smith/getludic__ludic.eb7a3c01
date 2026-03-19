@@ -79,7 +79,6 @@ def extract_dataset_attrs(attrs: Mapping[str, Any]) -> Mapping[str, Any]:
     Raises:
         TypeError: If the 'dataset' parameter is not a dict.
     """
-    extracted_attrs = {}
     if dataset_attrs := attrs.get("dataset"):
         if not isinstance(dataset_attrs, dict):
             raise TypeError(
