@@ -48,8 +48,6 @@ class ColumnMeta:
         return value
 
     def parse(self, value: Any) -> PrimitiveChildren:
-        if self.kind == "text":
-            return value if self.parser is None else self.parser(value)
         return self.kind(value)
 
     def __call__(self, value: Any) -> PrimitiveChildren:
