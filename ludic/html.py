@@ -587,20 +587,16 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
         self.children = (value,)
 
     def to_html(self) -> str:
-        attributes = ""
-        if formatted_attrs := self._format_attributes():
-            attributes = f" {formatted_attrs}"
-
-        if isinstance(self.children[0], str):
-            css_styles = self.children[0]
+        """TODO: Implement this function"""
+        attrs_str = self._format_attrs()
+    
+        content = self.children[0]
+        if isinstance(content, str):
+            styles_content = content
         else:
-            css_styles = format_styles(self.styles)
-
-        return (
-            f"<{self.html_name}{attributes}>\n"
-            f"{css_styles}\n"
-            f"</{self.html_name}>"
-        )  # fmt: off
+            styles_content = format_styles(self.styles)
+    
+        return f"<style{attrs_str}>{styles_content}</style>"
 
 
 class script(Element[PrimitiveChildren, ScriptAttrs]):
