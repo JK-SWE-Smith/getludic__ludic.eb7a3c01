@@ -31,10 +31,6 @@ def format_unit(value: float, unit: SizeUnit = "rem") -> str:
             formatted = f"{value:.0f}{unit}"
         case _:
             formatted = f"{value:.2f}".rstrip("0").rstrip(".")
-            if not formatted or formatted == "0":
-                formatted = f"0{unit}"
-            else:
-                formatted = f"{formatted}{unit}"
     return formatted
 
 
@@ -113,20 +109,6 @@ class ColorRange(Color):
             return type(self)(self.variants, self.position - shift)
         else:
             return type(self)(self.variants, 0)
-
-    def lighten(self, shift: int = 1) -> Self:
-        """Pick lighter color from the range by given shift.
-
-        Args:
-            shift (int, optional): Lightening shift. Defaults to 1.
-
-        Returns:
-            str: Lightened color.
-        """
-        if 0 <= self.position + shift < len(self.variants):
-            return type(self)(self.variants, self.position + shift)
-        else:
-            return type(self)(self.variants, len(self.variants) - 1)
 
 
 class BaseSize(str, metaclass=ABCMeta):
