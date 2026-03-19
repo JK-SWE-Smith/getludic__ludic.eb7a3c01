@@ -317,7 +317,7 @@ class img(Element[NoChildren, ImgAttrs]):
     html_name = "img"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[ImgAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children)
 
 
 class svg(Element[AnyChildren, SvgAttrs]):
