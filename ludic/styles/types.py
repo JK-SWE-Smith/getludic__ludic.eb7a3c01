@@ -31,10 +31,6 @@ def format_unit(value: float, unit: SizeUnit = "rem") -> str:
             formatted = f"{value:.0f}{unit}"
         case _:
             formatted = f"{value:.2f}".rstrip("0").rstrip(".")
-            if not formatted or formatted == "0":
-                formatted = f"0{unit}"
-            else:
-                formatted = f"{formatted}{unit}"
     return formatted
 
 
