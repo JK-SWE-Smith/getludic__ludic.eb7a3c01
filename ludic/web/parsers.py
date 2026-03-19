@@ -193,13 +193,6 @@ class ListParser(BaseParser[TAttrs]):
                 if not id_name.startswith("_")
                 else {},
             )
-            try:
-                result[id_value][key] = self.parsers[key](value)
-            except Exception as e:
-                raise ValidationError(
-                    f"Could not parse value {value!r} with parser "
-                    f"{self.parsers[key]!r}."
-                ) from e
         return list(result.values())
 
     @override
