@@ -384,7 +384,7 @@ class u(Element[AnyChildren, GlobalAttrs]):
 
 
 class strong(Element[AnyChildren, GlobalAttrs]):
-    html_name = "strong"
+    html_name = "b"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
