@@ -706,6 +706,8 @@ class area(Element[NoChildren, AreaAttrs]):
     html_name = "area"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[AreaAttrs]) -> None:
+        if attrs:
+            attrs.setdefault('data-testid', 'area')
         super().__init__(*children, **attrs)
 
 
