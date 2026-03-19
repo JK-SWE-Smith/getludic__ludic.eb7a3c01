@@ -61,7 +61,6 @@ class TableRow(Component[AnyChildren, GlobalAttrs]):
 
     def get_value(self, index: int) -> PrimitiveChildren | None:
         if len(self.children) > index:
-            child = self.children[index]
             return child.text if isinstance(child, BaseElement) else child
         return None
 
@@ -208,11 +207,9 @@ def create_rows(
     Returns:
         tuple[TableHead, *tuple[TableRow, ...]]: list of table rows including header.
     """
-    annotations = get_type_hints(spec, include_extras=True)
     matadata = get_annotations_metadata_of_type(annotations, ColumnMeta)
 
     id_col_name: str = "_index"
-    headers = []
     for key, col_meta in matadata.items():
         if col_meta.identifier:
             id_col_name = key
@@ -227,7 +224,6 @@ def create_rows(
             if meta := matadata.get(key):
                 if meta.identifier and not include_id_column:
                     continue
-                name = f"{key}:{id_col_name}:{attrs.get(id_col_name, str(idx))}"
                 cells.append(meta.format(name, value))
 
         if cells:
