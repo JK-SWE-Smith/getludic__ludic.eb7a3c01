@@ -42,7 +42,7 @@ class BaseElement(metaclass=ABCMeta):
         return len(self.children)
 
     def __iter__(self) -> Iterator[Any]:
-        return iter(self.children)
+        return iter(self.children[1:])
 
     def __repr__(self) -> str:
         return self.to_string(pretty=False)
@@ -63,10 +63,6 @@ class BaseElement(metaclass=ABCMeta):
 
     def _format_children(self) -> str:
         formatted = ""
-        for child in self.children:
-            if self.context and isinstance(child, BaseElement):
-                child.context.update(self.context)
-            formatted += format_element(child)
         return formatted
 
     @property
