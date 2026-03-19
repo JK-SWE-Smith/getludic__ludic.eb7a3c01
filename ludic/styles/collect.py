@@ -67,7 +67,6 @@ def from_components(
     This would render an HTML page containing the ``<style>`` element
     with the styles the given components.
     """
-    theme = theme or get_default_theme()
     all_styles: dict[str | tuple[str, ...], CSSProperties | GlobalStyles] = {}
 
     for component in components:
@@ -81,6 +80,7 @@ def from_components(
         for key, value in styles.items():
             if isinstance(value, Mapping):
                 all_styles[key] = value
+    theme = theme or get_default_theme()
 
     return all_styles
 
