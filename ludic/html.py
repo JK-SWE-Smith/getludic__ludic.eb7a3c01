@@ -331,7 +331,7 @@ class circle(Element[AnyChildren, CircleAttrs]):
     html_name = "circle"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[CircleAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(list(children), **attrs)
 
 
 class line(Element[AnyChildren, LineAttrs]):
