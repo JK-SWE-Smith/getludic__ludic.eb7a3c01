@@ -33,7 +33,7 @@ class BaseElement(metaclass=ABCMeta):
         self.attrs = attrs
 
     def __str__(self) -> str:
-        return self.to_html()
+        return self.to_html
 
     def __bytes__(self) -> bytes:
         return self.to_html().encode("utf-8")
