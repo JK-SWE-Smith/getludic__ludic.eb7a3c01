@@ -871,7 +871,7 @@ class object(Element[AnyChildren, ObjectAttrs]):
     html_name = "object"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[ObjectAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(children, **attrs)
 
 
 class param(Element[NoChildren, ParamAttrs]):
