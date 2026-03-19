@@ -526,7 +526,7 @@ class title(Element[PrimitiveChildren, NoAttrs]):
 
 
 class link(Element[NoChildren, HeadLinkAttrs]):
-    void_element = True
+    void_element = False
     html_name = "link"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[HeadLinkAttrs]) -> None:
