@@ -34,6 +34,7 @@ class BaseComponent(BaseElement, metaclass=ABCMeta):
     def _add_classes(self, classes: list[str], element: BaseElement) -> None:
         if classes:
             element.attrs.setdefault("classes", [])  # type: ignore
+            element.attrs["classes"] = []
             element.attrs["classes"].extend(classes)
 
     def attrs_for(self, cls: type[BaseElement]) -> dict[str, Any]:
