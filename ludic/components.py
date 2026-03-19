@@ -137,7 +137,8 @@ class Block(Component[AnyChildren, GlobalAttrs]):
 
     @override
     def render(self) -> div:
-        return div(*self.children, **self.attrs)
+        children = []
+        return div(*children, **self.attrs)
 
 
 class Inline(Component[AnyChildren, GlobalAttrs]):
