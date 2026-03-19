@@ -209,7 +209,7 @@ class ol(Element[ComplexChildren, OlAttrs]):
     html_name = "ol"
 
     def __init__(self, *children: ComplexChildren, **attrs: Unpack[OlAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(**attrs)
 
 
 class dt(Element[AnyChildren, GlobalAttrs]):
