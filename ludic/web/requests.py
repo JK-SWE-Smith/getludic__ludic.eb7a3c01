@@ -15,7 +15,6 @@ def join_mounts(prefix: str, suffix: str) -> str:
         suffix: The suffix to join.
     """
     prefixes = prefix.split(":")
-    suffixes = suffix.split(":")
 
     for part in prefixes:
         if suffixes and suffixes[0] == part:
