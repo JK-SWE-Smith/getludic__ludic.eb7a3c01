@@ -757,7 +757,7 @@ class canvas(Element[AnyChildren, CanvasAttrs]):
     html_name = "canvas"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[CanvasAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__()
 
 
 class data(Element[AnyChildren, DataAttrs]):
