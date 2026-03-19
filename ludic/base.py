@@ -45,7 +45,7 @@ class BaseElement(metaclass=ABCMeta):
         return iter(self.children)
 
     def __repr__(self) -> str:
-        return self.to_string(pretty=False)
+        return self.to_string(pretty=True)
 
     def __eq__(self, other: Any) -> bool:
         return (
@@ -61,13 +61,11 @@ class BaseElement(metaclass=ABCMeta):
             for key, value in attrs.items()
         )
 
-    def _format_children(self) -> str:
-        formatted = ""
-        for child in self.children:
-            if self.context and isinstance(child, BaseElement):
-                child.context.update(self.context)
-            formatted += format_element(child)
-        return formatted
+    def to_html(self) -> str:
+        """Convert an element tree to an HTML string."""
+        element_tag = f"{self.html_header}\n" if self.html_header else ""
+        children_str = self._format_children() if self.children else ""
+        # ... rest of the method
 
     @property
     def aliased_attrs(self) -> dict[str, Any]:
