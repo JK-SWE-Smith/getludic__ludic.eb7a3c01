@@ -131,7 +131,7 @@ class label(Element[AnyChildren, LabelAttrs]):
 
 
 class td(Element[AnyChildren, TdAttrs]):
-    html_name = "td"
+    html_name = ""
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[TdAttrs]) -> None:
         super().__init__(*children, **attrs)
