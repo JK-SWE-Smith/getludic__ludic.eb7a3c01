@@ -146,7 +146,6 @@ class H4(ComponentStrict[str, WithAnchorAttrs]):
     @override
     def render(self) -> h4 | WithAnchor:
         header = h4(*self.children, **self.attrs_for(h4))
-        anchor = self.attrs.get("anchor")
         if anchor:
             return WithAnchor(header, anchor=anchor)
         elif self.theme.headers.h4.anchor and anchor is not False:
