@@ -609,7 +609,7 @@ class script(Element[PrimitiveChildren, ScriptAttrs]):
     def __init__(
         self, *children: PrimitiveChildren, **attrs: Unpack[ScriptAttrs]
     ) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(**attrs)
 
 
 class noscript(Element[AnyChildren, GlobalAttrs]):
