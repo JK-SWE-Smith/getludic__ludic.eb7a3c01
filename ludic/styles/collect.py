@@ -22,8 +22,6 @@ def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
 
     while nodes_to_parse:
         parents, node = nodes_to_parse.pop(0)
-
-        content = []
         if isinstance(node, str):
             content.append(node)
         else:
@@ -31,7 +29,6 @@ def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
                 if isinstance(value, str | int | float):
                     content.append(f"{key}: {value};")
                 elif isinstance(value, Mapping):
-                    keys = (key,) if isinstance(key, str | int | float) else key
                     for key in keys:
                         if key.startswith("@"):
                             value = format_styles(value, separator=" ")

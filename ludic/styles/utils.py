@@ -67,7 +67,7 @@ def scale_color(color: str, factor: float = 0.5) -> str:
     if factor < 1:
         new_luminance = luminance * factor
     else:
-        new_luminance = luminance + (255 - luminance) * (factor - 1)
+        new_luminance = luminance + (factor - 1)
 
     result = colorsys.hls_to_rgb(hue, min(255, max(1, new_luminance)), saturation)
     return rgb_to_hex(result)
