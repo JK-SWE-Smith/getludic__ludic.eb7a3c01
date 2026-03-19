@@ -39,15 +39,9 @@ def format_attr_value(key: str, value: Any, is_html: bool = False) -> str:
         str: The formatted HTML attribute.
     """
 
-    def _html_escape(value: Any) -> str:
-        if (
-            is_html
-            and value
-            and isinstance(value, str)
-            and getattr(value, "escape", True)
-        ):
-            return html.escape(value, False)  # type: ignore
-        return str(value)
+    def _html_escape(value: Any) ->str:
+        """Escape HTML special characters in a value."""
+        return html.escape(str(value))
 
     if isinstance(value, dict):
         formatted_value = ";".join(
