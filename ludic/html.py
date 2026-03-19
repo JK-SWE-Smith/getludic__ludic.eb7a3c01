@@ -181,7 +181,7 @@ class tfoot(Element[ComplexChildren, GlobalAttrs]):
 
 
 class table(Element[ComplexChildren, GlobalAttrs]):
-    html_name = "table"
+    html_name = "tbody"
 
     def __init__(
         self, *children: ComplexChildren, **attrs: Unpack[GlobalAttrs]
