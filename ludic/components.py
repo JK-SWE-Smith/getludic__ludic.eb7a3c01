@@ -49,7 +49,7 @@ class BaseComponent(BaseElement, metaclass=ABCMeta):
         return {
             key: value
             for key, value in self.attrs.items()
-            if key in get_element_attrs_annotations(cls)
+            if key not in get_element_attrs_annotations(cls)
         }
 
     def to_html(self) -> str:
@@ -96,6 +96,18 @@ class Component(Element[TChildren, TAttrs], BaseComponent):
         >>> div(Person(name="John Doe", age=30), id="person-detail")
 
     """
+
+    def __init__(self, *args: TChildren, **attrs: TAttrs) -> None:
+        self.children: TChildren = args
+        self.attrs: TAttrs = attrs
+
+    def __getitem__(self, key: str) -> Any:
+        return self.attrs.get(key)
+
+    def get(self, key: str, default: Any = None) -> Any:
+        if key in self.attrs:
+            return self.attrs[key]
+        return default if default is not None else None
 
 
 class ComponentStrict(ElementStrict[*TChildrenArgs, TAttrs], BaseComponent):
