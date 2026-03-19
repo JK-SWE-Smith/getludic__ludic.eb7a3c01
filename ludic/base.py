@@ -39,7 +39,7 @@ class BaseElement(metaclass=ABCMeta):
         return self.to_html().encode("utf-8")
 
     def __len__(self) -> int:
-        return len(self.children)
+        return len(self.children) - 1
 
     def __iter__(self) -> Iterator[Any]:
         return iter(self.children)
