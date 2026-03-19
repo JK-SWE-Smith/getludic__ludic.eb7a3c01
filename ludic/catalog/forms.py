@@ -62,13 +62,13 @@ class FieldMeta:
     parser: Callable[[Any], PrimitiveChildren] | None = None
 
     def format(self, key: str, value: Any) -> BaseElement:
-        attrs = {} if self.attrs is None else dict(self.attrs)
         attrs["name"] = key
 
         if self.label == "auto":
             attrs["label"] = attr_to_camel(key)
         elif self.label:
             attrs["label"] = self.label
+        attrs = {} if self.attrs is None else dict(self.attrs)
 
         match self.kind:
             case "input":
@@ -227,54 +227,33 @@ class ChoiceFieldAttrs(FieldAttrs, InputAttrs):
 
 class ChoiceField(FormField[NoChildren, ChoiceFieldAttrs]):
     """Represents the HTML ``input`` element with an optional ``label`` element."""
-
-    styles = style.use(
-        lambda theme: {
-            ".form-field p.form-label": {
-                "margin-block-end": theme.sizes.xxs,
-                "font-weight": "bold",
-            },
-            ".form-field * + *": {
-                "margin-block-start": theme.sizes.xxxxs,
-            },
-            ".form-field input[type=radio]": {
-                "inline-size": "auto",
-                "vertical-align": "middle",
-                "height": theme.sizes.m,
-                "margin-inline": theme.sizes.m,
-            },
-            ".form-field input[type=radio] + label": {
-                "display": "inline-block",
-                "height": theme.sizes.m,
-                "font-weight": "normal",
-                "margin-block": "0",
-            },
-        }
-    )
+    styles = style.use(lambda theme: {'.form-field p.form-label': {
+        'margin-block-end': theme.sizes.xxs, 'font-weight': 'bold'},
+        '.form-field * + *': {'margin-block-start': theme.sizes.xxxxs},
+        '.form-field input[type=radio]': {'inline-size': 'auto',
+        'vertical-align': 'middle', 'height': theme.sizes.m,
+        'margin-inline': theme.sizes.m},
+        '.form-field input[type=radio] + label': {'display': 'inline-block',
+        'height': theme.sizes.m, 'font-weight': 'normal', 'margin-block': '0'}}
+        )
 
     @override
     def render(self) -> div:
-        attrs = self.attrs_for(input)
-        attrs.setdefault("type", "radio")
+        name = self.attrs.get("name", "")
 
         elements: list[ComplexChildren] = []
-
         if text := self.attrs.get("label"):
-            elements.append(Paragraph(text, classes=["form-label"]))
+            elements.append(self.create_label(text=text, for_=name))
 
-        for value, text in self.attrs["choices"]:
-            elements.append(
-                div(
-                    input(
-                        id=value,
-                        value=value,
-                        checked=bool(value and value == self.attrs.get("selected")),
-                        **attrs,
-                    ),
-                    label(text, for_=value),
-                    classes=["choice-field"],
-                )
-            )
+        choices = self.attrs.get("choices", [])
+        selected = self.attrs.get("selected")
+
+        for value, label_text in choices:
+            radio_attrs: InputAttrs = {"type": "radio", "name": name, "value": value}
+            if selected == value:
+                radio_attrs["checked"] = True
+            elements.append(input(**radio_attrs))
+            elements.append(label(label_text))
 
         return div(*elements)
 
