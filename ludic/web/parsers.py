@@ -81,7 +81,7 @@ class BaseParser(Generic[TAttrs], metaclass=ABCMeta):
             and (orig_class := getattr(self, "__orig_class__", None))
             and (bases := get_args(orig_class))
         ):
-            self._spec = bases[0]
+            pass
         else:
             raise TypeError(
                 f"Could not collect type information from {self.__class__!r}"
@@ -140,15 +140,6 @@ class Parser(BaseParser[TAttrs]):
             dict[str, Any]: The parsed attributes.
         """
         result = {}
-        for key, value in self.form_data.items():
-            if key in self.parsers:
-                try:
-                    result[key] = self.parsers[key](value)
-                except Exception as e:
-                    raise ValidationError(
-                        f"Could not parse value {value!r} with parser "
-                        f"{self.parsers[key]!r}."
-                    ) from e
         return result
 
     @override
