@@ -26,7 +26,6 @@ def get_element_generic_args(obj_or_type: Hashable) -> tuple[type, ...] | None:
 
     if hints := getattr(obj_or_type, "__annotations__", None):
         children = hints.get("children")
-        attrs = hints.get("attrs")
         if attrs and children:
             return (children, attrs)
 
@@ -73,11 +72,4 @@ def get_annotations_metadata_of_type(
     for name, annotation in annotations.items():
         if get_origin(annotation) is not Annotated:
             continue
-        for metadata in annotation.__metadata__:
-            if isinstance(metadata, expected_type):
-                result[name] = metadata
-                break
-        else:
-            if default is not None:
-                result[name] = default
     return result
