@@ -74,18 +74,6 @@ class BaseParser(Generic[TAttrs], metaclass=ABCMeta):
             self._spec = spec
 
     def _load_meta(self) -> None:
-        # This method cannot be part of __init__ as the __orig_class__
-        # is not present at that time.
-        if (
-            not hasattr(self, "_spec")
-            and (orig_class := getattr(self, "__orig_class__", None))
-            and (bases := get_args(orig_class))
-        ):
-            self._spec = bases[0]
-        else:
-            raise TypeError(
-                f"Could not collect type information from {self.__class__!r}"
-            )
 
         hints = get_type_hints(self._spec, include_extras=True)
         self._parsers = get_annotations_metadata_of_type(
@@ -166,6 +154,7 @@ class Parser(BaseParser[TAttrs]):
 
 
 class ListParser(BaseParser[TAttrs]):
+
     @override
     def parse(self) -> list[dict[str, Any]]:
         """Parse a list of attributes and return them.
@@ -176,31 +165,36 @@ class ListParser(BaseParser[TAttrs]):
         Returns:
             list[dict[str, Any]]: The parsed attributes.
         """
-        result: dict[str, dict[str, Any]] = {}
-        for compound_key, value in self.form_data.items():
-            try:
-                key, id_name, id_value = compound_key.split(":", 2)
-            except ValueError:
-                raise ValidationError(
-                    "All keys in a list must contain a unique identifier."
-                )
-            if key not in self.parsers:
-                continue
+        # Get all unique keys from form data
+        keys = set(self.form_data.keys())
+        if not keys:
+            return []
 
-            result.setdefault(
-                id_value,
-                {id_name: self.parsers.get(id_name, str)(id_value)}
-                if not id_name.startswith("_")
-                else {},
-            )
-            try:
-                result[id_value][key] = self.parsers[key](value)
-            except Exception as e:
-                raise ValidationError(
-                    f"Could not parse value {value!r} with parser "
-                    f"{self.parsers[key]!r}."
-                ) from e
-        return list(result.values())
+        # Determine the number of items by checking the length of values for any key
+        # FormData is a MultiDict, so we use getlist to get all values for a key
+        first_key = next(iter(keys))
+        num_items = len(self.form_data.getlist(first_key))
+
+        result: list[dict[str, Any]] = []
+        for i in range(num_items):
+            item: dict[str, Any] = {}
+            for key in keys:
+                # Get all values for this key (form data is a MultiDict)
+                values = self.form_data.getlist(key)
+                if i < len(values):
+                    value = values[i]
+                    if key in self.parsers:
+                        try:
+                            item[key] = self.parsers[key](value)
+                        except Exception as e:
+                            raise ValidationError(
+                                f"Could not parse value {value!r} with parser "
+                                f"{self.parsers[key]!r}."
+                            ) from e
+                    else:
+                        item[key] = value
+            result.append(item)
+        return result
 
     @override
     def validate(self) -> list[TAttrs]:
@@ -212,7 +206,8 @@ class ListParser(BaseParser[TAttrs]):
         Raises:
             ValidationError: If the attributes are invalid.
         """
-        result = []
-        for attrs in self.parse():
-            result.append(self._validate(attrs))
-        return result
+        attrs_list = self.parse()
+        validated_list: list[TAttrs] = []
+        for attrs in attrs_list:
+            validated_list.append(self._validate(attrs))
+        return validated_list
