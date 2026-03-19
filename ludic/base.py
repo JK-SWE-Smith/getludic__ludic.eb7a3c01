@@ -130,9 +130,6 @@ class BaseElement(metaclass=ABCMeta):
         children_str = self._format_children() if self.children else ""
 
         element_tag += f"<{self.html_name}"
-        if self.has_attributes():
-            attributes_str = self._format_attributes(is_html=True)
-            element_tag += f" {attributes_str}"
 
         if not self.void_element:
             element_tag += f">{children_str}</{self.html_name}>"
