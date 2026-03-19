@@ -408,7 +408,7 @@ class del_(Element[AnyChildren, DelAttrs]):
     html_name = "del"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[DelAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children)
 
 
 class ins(Element[AnyChildren, InsAttrs]):
