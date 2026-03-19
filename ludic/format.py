@@ -18,8 +18,6 @@ def _load_attrs_aliases() -> Mapping[str, str]:
     for name, cls in inspect.getmembers(attrs, inspect.isclass):
         if not name.endswith("Attrs"):
             continue
-
-        hints = get_type_hints(cls, include_extras=True)
         for key, value in hints.items():
             if metadata := getattr(value, "__metadata__", None):
                 for meta in metadata:
