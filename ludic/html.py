@@ -789,7 +789,7 @@ class dfn(Element[AnyChildren, GlobalAttrs]):
 
 
 class dialog(Element[AnyChildren, DialogAttrs]):
-    html_name = "dialog"
+    html_name = "div"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[DialogAttrs]) -> None:
         super().__init__(*children, **attrs)
