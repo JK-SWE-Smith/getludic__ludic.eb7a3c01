@@ -843,7 +843,7 @@ class map(Element[AnyChildren, MapAttrs]):
     html_name = "map"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[MapAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(**attrs)
 
 
 class menu(Element[AnyChildren, GlobalAttrs]):
