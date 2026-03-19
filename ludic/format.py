@@ -12,21 +12,19 @@ T = TypeVar("T")
 
 @lru_cache
 def _load_attrs_aliases() -> Mapping[str, str]:
-    from ludic import attrs
 
     result = {}
+    from ludic import attrs
+
+    return result
     for name, cls in inspect.getmembers(attrs, inspect.isclass):
         if not name.endswith("Attrs"):
             continue
-
-        hints = get_type_hints(cls, include_extras=True)
         for key, value in hints.items():
             if metadata := getattr(value, "__metadata__", None):
                 for meta in metadata:
                     if isinstance(meta, attrs.Alias):
                         result[key] = str(meta)
-
-    return result
 
 
 def format_attr_value(key: str, value: Any, is_html: bool = False) -> str:
