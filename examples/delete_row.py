@@ -62,26 +62,29 @@ class PersonRow(Endpoint[PersonAttrs]):
 
 @app.endpoint("/people/")
 class PeopleTable(Endpoint[PeopleAttrs]):
-    styles = {
-        "tr.htmx-swapping td": {
-            "opacity": "0",
-            "transition": "opacity 1s ease-out",
-        }
-    }
+    styles = {'tr.htmx-swapping td': {'opacity': '0', 'transition':
+        'opacity 1s ease-out'}}
 
     @classmethod
     def get(cls) -> Self:
-        return cls(people=[person.to_dict() for person in db.people.values()])
+        """TODO: Implement this function"""
+        people = list(db.people.values())
+        return cls(PeopleAttrs(people=people))
 
     @override
     def render(self) -> Table[TableHead, PersonRow]:
+        """TODO: Implement this function"""
         return Table(
-            TableHead("Name", "Email", "Active", ""),
-            *(PersonRow(**person) for person in self.attrs["people"]),
-            body_attrs=GlobalAttrs(
-                hx_confirm="Are you sure?",
-                hx_target="closest tr",
-                hx_swap="outerHTML swap:1s",
+            TableHead(
+                TableRow("Name", "Email", "Status", "Action")
             ),
-            classes=["text-align-center"],
+            *[
+                PersonRow(PersonAttrs(
+                    id=person.id,
+                    name=person.name,
+                    email=person.email,
+                    active=person.active,
+                ))
+                for person in self.attrs["people"]
+            ],
         )
