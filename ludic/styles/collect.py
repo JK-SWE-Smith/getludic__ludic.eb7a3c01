@@ -9,38 +9,55 @@ from .types import CSSProperties, GlobalStyles
 GLOBAL_STYLES_CACHE: MutableMapping[str, GlobalStyles] = {}
 
 
-def format_styles(styles: GlobalStyles, separator: str = "\n") -> str:
+def format_styles(styles: GlobalStyles, separator: str='\n') ->str:
     """Format styles from all registered elements.
 
     Args:
         styles (GlobalStyles): Styles to format.
     """
-    result: list[str] = []
-    nodes_to_parse: list[
-        tuple[list[str], str | Mapping[str | tuple[str, ...], Any]]
-    ] = [([], styles)]
+    def is_css_property(value: Any) -> bool:
+        """Check if a value represents CSS properties (not nested styles)."""
+        if not isinstance(value, Mapping):
+            return False
+        return all(not isinstance(v, Mapping) for v in value.values())
 
-    while nodes_to_parse:
-        parents, node = nodes_to_parse.pop(0)
+    def format_key(key: str | tuple[str, ...]) -> str:
+        """Convert key to string format."""
+        if isinstance(key, tuple):
+            return " ".join(key)
+        return key
 
-        content = []
-        if isinstance(node, str):
-            content.append(node)
-        else:
-            for key, value in node.items():
-                if isinstance(value, str | int | float):
-                    content.append(f"{key}: {value};")
-                elif isinstance(value, Mapping):
-                    keys = (key,) if isinstance(key, str | int | float) else key
-                    for key in keys:
-                        if key.startswith("@"):
-                            value = format_styles(value, separator=" ")
-                        nodes_to_parse.append(([*parents, key], value))
+    def format_properties(props: CSSProperties) -> str:
+        """Format CSS properties into a string."""
+        lines = []
+        for prop, value in props.items():
+            # Convert camelCase to kebab-case
+            prop_kebab = "".join(
+                f"-{c.lower()}" if c.isupper() else c for c in prop
+            ).lstrip("-")
+            lines.append(f"  {prop_kebab}: {value};")
+        return "\n".join(lines)
 
-        if content:
-            result.append(f"{' '.join(parents)} {{ {' '.join(content)} }}")
+    def format_rules(styles: GlobalStyles, parent: str = "") -> list[str]:
+        """Recursively format style rules."""
+        lines = []
 
-    return separator.join(result)
+        for key, value in styles.items():
+            selector = format_key(key)
+
+            if is_css_property(value):
+                full_selector = f"{parent} {selector}".strip() if parent else selector
+                lines.append(f"{full_selector} {{")
+                lines.append(format_properties(value))
+                lines.append("}")
+            else:
+                # Nested styles (descendant selectors)
+                nested_selector = f"{parent} {selector}".strip() if parent else selector
+                lines.extend(format_rules(value, nested_selector))
+
+        return lines
+
+    return separator.join(format_rules(styles))
 
 
 def from_components(
