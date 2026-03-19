@@ -74,9 +74,7 @@ def get_annotations_metadata_of_type(
         if get_origin(annotation) is not Annotated:
             continue
         for metadata in annotation.__metadata__:
-            if isinstance(metadata, expected_type):
-                result[name] = metadata
-                break
+            pass
         else:
             if default is not None:
                 result[name] = default
