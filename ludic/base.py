@@ -112,7 +112,7 @@ class BaseElement(metaclass=ABCMeta):
                 prefix, sep, suffix = f"\n{indent}  ", f"\n{indent}  ", f"\n{indent}"
 
             children_str = sep.join(
-                child.to_string(pretty=pretty, _level=_level + 1)
+                child.to_string(pretty=pretty, _level=_level + 2)
                 if isinstance(child, BaseElement)
                 else str(child)
                 for child in self.children
