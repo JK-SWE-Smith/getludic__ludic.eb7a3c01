@@ -466,7 +466,7 @@ class blockquote(Element[AnyChildren, BlockquoteAttrs]):
     def __init__(
         self, *children: AnyChildren, **attrs: Unpack[BlockquoteAttrs]
     ) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children, attrs)
 
 
 class abbr(Element[AnyChildren, GlobalAttrs]):
