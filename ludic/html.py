@@ -577,10 +577,6 @@ class style(Generic[TTheme], BaseElement, GlobalStyles):
     def styles(self) -> GlobalStyles:
         if isinstance(self.children[0], str):
             return {}
-        elif callable(self.children[0]):
-            return self.children[0](self.context["theme"])
-        else:
-            return self.children[0]
 
     @styles.setter
     def styles(self, value: GlobalStyles) -> None:
