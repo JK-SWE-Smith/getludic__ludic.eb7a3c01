@@ -81,11 +81,6 @@ def extract_dataset_attrs(attrs: Mapping[str, Any]) -> Mapping[str, Any]:
     """
     extracted_attrs = {}
     if dataset_attrs := attrs.get("dataset"):
-        if not isinstance(dataset_attrs, dict):
-            raise TypeError(
-                f"The 'dataset' parameter must be a dict, "
-                f"got {type(dataset_attrs).__name__}"
-            )
         for key, value in dataset_attrs.items():
             extracted_attrs[f"data-{key}"] = value
     return extracted_attrs
