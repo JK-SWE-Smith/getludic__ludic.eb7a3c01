@@ -53,7 +53,8 @@ class Toast(Inline):
 
     @override
     def render(self) -> span:
-        return span(*self.children, id=self.id)
+        """TODO: Implement this function"""
+        pass
 
 
 @app.get("/")
