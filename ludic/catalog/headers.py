@@ -135,9 +135,9 @@ class H3(ComponentStrict[str, WithAnchorAttrs]):
         if anchor:
             return WithAnchor(header, anchor=anchor)
         elif self.theme.headers.h3.anchor and anchor is not False:
-            return WithAnchor(header)
-        else:
             return header
+        else:
+            return WithAnchor(header)
 
 
 class H4(ComponentStrict[str, WithAnchorAttrs]):
@@ -150,6 +150,6 @@ class H4(ComponentStrict[str, WithAnchorAttrs]):
         if anchor:
             return WithAnchor(header, anchor=anchor)
         elif self.theme.headers.h4.anchor and anchor is not False:
-            return WithAnchor(header)
-        else:
             return header
+        else:
+            return WithAnchor(header)
