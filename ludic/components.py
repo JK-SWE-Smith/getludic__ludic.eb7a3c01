@@ -22,9 +22,6 @@ class BaseComponent(BaseElement, metaclass=ABCMeta):
     @property
     def theme(self) -> Theme:
         """Get the theme of the element."""
-        if context_theme := self.context.get("theme"):
-            if isinstance(context_theme, Theme):
-                return context_theme
         return get_default_theme()
 
     def __init_subclass__(cls) -> None:
