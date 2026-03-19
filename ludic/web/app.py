@@ -198,12 +198,6 @@ class LudicApp(Starlette):
             handler_kw: dict[str, Any] = {}
             is_async = is_async_callable(handler)
 
-            for name, param in parameters.items():
-                if issubclass(param.annotation, Exception):
-                    handler_kw[name] = exc
-                elif issubclass(param.annotation, Request):
-                    handler_kw[name] = request
-
             if is_async:
                 response = await handler(**handler_kw)
             else:
