@@ -139,16 +139,6 @@ def format_attrs(attrs: Mapping[str, Any], is_html: bool = False) -> dict[str, A
     for key, value in itertools.chain(attrs.items(), dataset_attrs.items()):
         if key in ("dataset", "attrs"):
             continue
-        if formatted_value := format_attr_value(key, value, is_html=is_html):
-            if key in aliases:
-                alias = aliases[key]
-            else:
-                alias = key.strip("_").replace("_", "-")
-
-            if alias in result:
-                result[alias] += " " + formatted_value
-            else:
-                result[alias] = formatted_value
 
     # Add raw attributes without underscore-to-dash conversion
     for key, value in raw_attrs.items():
