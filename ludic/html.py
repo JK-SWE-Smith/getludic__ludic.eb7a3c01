@@ -232,7 +232,7 @@ class dl(Element[ComplexChildren, GlobalAttrs]):
     def __init__(
         self, *children: ComplexChildren, **attrs: Unpack[GlobalAttrs]
     ) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(children, **attrs)
 
 
 class section(Element[AnyChildren, GlobalAttrs]):
