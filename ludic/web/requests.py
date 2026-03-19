@@ -43,7 +43,7 @@ class Request(starlette.requests.Request):
         if isinstance(endpoint, str):
             endpoint_name = endpoint
         elif (route := getattr(endpoint, "route", None)) and isinstance(route, Route):
-            endpoint_name = route.name
+            pass
         else:
             raise NoMatchFound(str(endpoint), path_params)
 
