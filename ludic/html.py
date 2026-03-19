@@ -283,7 +283,7 @@ class optgroup(Element[AnyChildren, OptgroupAttrs]):
 
 
 class select(Element[AnyChildren, SelectAttrs]):
-    html_name = "select"
+    html_name = "select_"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[SelectAttrs]) -> None:
         super().__init__(*children, **attrs)
