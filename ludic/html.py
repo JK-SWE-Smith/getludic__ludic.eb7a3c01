@@ -363,7 +363,7 @@ class b(Element[AnyChildren, GlobalAttrs]):
 
 
 class i(Element[AnyChildren, GlobalAttrs]):
-    html_name = "i"
+    html_name = "em"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
