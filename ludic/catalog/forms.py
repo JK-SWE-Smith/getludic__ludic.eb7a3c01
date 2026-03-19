@@ -203,9 +203,8 @@ class SelectField(FormField[Option, SelectFieldAttrs]):
 
     @override
     def render(self) -> div:
-        attrs = self.attrs_for(select)
         if "name" in self.attrs:
-            attrs["id"] = self.attrs["name"]
+            pass
 
         elements: list[ComplexChildren] = []
         if text := self.attrs.get("label"):
