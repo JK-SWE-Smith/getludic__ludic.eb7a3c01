@@ -338,6 +338,7 @@ class line(Element[AnyChildren, LineAttrs]):
     html_name = "line"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[LineAttrs]) -> None:
+        attrs.setdefault('stroke-width', 1)
         super().__init__(*children, **attrs)
 
 
