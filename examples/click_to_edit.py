@@ -71,16 +71,19 @@ class Contact(Endpoint[ContactAttrs]):
 
     @override
     def render(self) -> Stack:
+        """TODO: Implement this function"""
         return Stack(
-            Pairs(items=self.attrs.items()),  # type: ignore
-            Cluster(
-                Button(
-                    "Click To Edit",
-                    hx_get=self.url_for(ContactForm),
+            Box(
+                Pairs(
+                    ("First Name", self.attrs.first_name),
+                    ("Last Name", self.attrs.last_name),
+                    ("Email", self.attrs.email),
                 ),
+                hx_get=self.url_for(ContactForm),
+                hx_target="this",
+                hx_swap="outerHTML",
+                style="cursor: pointer;",
             ),
-            hx_target="this",
-            hx_swap="outerHTML",
         )
 
 
