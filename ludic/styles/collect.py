@@ -73,11 +73,6 @@ def from_components(
     for component in components:
         styles = getattr(component, "styles", {})
 
-        if not isinstance(styles, Mapping):
-            continue
-        elif hasattr(styles, "context"):
-            styles.context["theme"] = theme
-
         for key, value in styles.items():
             if isinstance(value, Mapping):
                 all_styles[key] = value

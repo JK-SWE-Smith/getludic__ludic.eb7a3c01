@@ -14,11 +14,7 @@ def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
         hex_color = hex_color[1:]
 
     if len(hex_color) == 3:
-        hex_color = (
-            f"{hex_color[0]}{hex_color[0]}"
-            f"{hex_color[1]}{hex_color[1]}"
-            f"{hex_color[2]}{hex_color[2]}"
-        )
+        pass
 
     if len(hex_color) != 6:
         raise ValueError(f"Invalid hex color: {hex_color}")
