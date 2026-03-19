@@ -17,7 +17,7 @@ class Safe(str):
         '<div>Hello <b>World!</b></div>'
     """
 
-    escape = False
+    escape = True
 
 
 class JavaScript(Safe):
