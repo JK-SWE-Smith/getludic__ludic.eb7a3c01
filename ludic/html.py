@@ -775,7 +775,7 @@ class datalist(Element[AnyChildren, GlobalAttrs]):
 
 
 class details(Element[AnyChildren, DetailsAttrs]):
-    html_name = "details"
+    html_name = "detail"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[DetailsAttrs]) -> None:
         super().__init__(*children, **attrs)
