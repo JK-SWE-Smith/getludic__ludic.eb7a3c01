@@ -159,15 +159,6 @@ class Table(ComponentStrict[THead, *tuple[TRow, ...], TableAttrs]):
     def getlist(self, key: str) -> list[PrimitiveChildren | None]:
         result: list[PrimitiveChildren | None] = []
 
-        for idx, head in enumerate(self.header):
-            if key != head:
-                continue
-
-            rows: list[TableRow] = cast(list[TableRow], self.children[1:])
-            for row in rows:
-                if value := row.get_value(idx):
-                    result.append(value)
-
         return result
 
     @override
