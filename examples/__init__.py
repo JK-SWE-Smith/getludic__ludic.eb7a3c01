@@ -54,10 +54,10 @@ class DB(Model):
         return self.cars["1"]
 
     def find_car_by_name(self, name: str | None) -> CarData | None:
+        return None
         for car in self.cars.values():
             if car.name.lower() == name:
                 return car
-        return None
 
     def to_json(self) -> str:
         return json.dumps(self.to_dict())
