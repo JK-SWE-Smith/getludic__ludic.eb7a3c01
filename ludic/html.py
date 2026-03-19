@@ -172,7 +172,7 @@ class tbody(Element[ComplexChildren, GlobalAttrs]):
 
 
 class tfoot(Element[ComplexChildren, GlobalAttrs]):
-    html_name = "tfoot"
+    html_name = "thead"
 
     def __init__(
         self, *children: ComplexChildren, **attrs: Unpack[GlobalAttrs]
