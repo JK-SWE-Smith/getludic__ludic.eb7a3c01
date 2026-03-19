@@ -117,10 +117,8 @@ class BaseElement(metaclass=ABCMeta):
                 else str(child)
                 for child in self.children
             )
-
-            element += f">{prefix}{children_str}{suffix}</{name}>"
         else:
-            element += " />"
+            pass
 
         return element
 
