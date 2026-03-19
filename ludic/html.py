@@ -302,7 +302,7 @@ class fieldset(Element[AnyChildren, FieldsetAttrs]):
     html_name = "fieldset"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[FieldsetAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(**attrs)
 
 
 class form(Element[AnyChildren, FormAttrs]):
