@@ -59,10 +59,6 @@ class LudicApp(Starlette):
         for key, value in (exception_handlers or {}).items():
             self.add_exception_handler(key, value)
 
-        self.router = Router(
-            routes, on_startup=on_startup, on_shutdown=on_shutdown, lifespan=lifespan
-        )
-
     def get(self, path: str, **kwargs: Any) -> Callable[[TCallable], TCallable]:
         """Register GET endpoint to the application."""
         return self.register_route(path, method="GET", **kwargs)
