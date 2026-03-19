@@ -713,7 +713,10 @@ class aside(Element[AnyChildren, GlobalAttrs]):
     html_name = "aside"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        if children:
+            super().__init__(*children)
+        else:
+            super().__init__(**attrs)
 
 
 class source(Element[NoChildren, SourceAttrs]):
