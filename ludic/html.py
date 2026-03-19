@@ -88,7 +88,7 @@ class span(Element[AnyChildren, GlobalAttrs]):
 
 
 class main(Element[AnyChildren, GlobalAttrs]):
-    html_name = "main"
+    html_name = "section"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[GlobalAttrs]) -> None:
         super().__init__(*children, **attrs)
