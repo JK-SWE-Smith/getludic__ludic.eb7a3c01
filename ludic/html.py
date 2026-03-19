@@ -721,7 +721,7 @@ class source(Element[NoChildren, SourceAttrs]):
     html_name = "source"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[SourceAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__(*children)
 
 
 class audio(Element[AnyChildren, AudioAttrs]):
