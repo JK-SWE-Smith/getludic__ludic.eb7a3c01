@@ -31,8 +31,7 @@ def get_element_generic_args(obj_or_type: Hashable) -> tuple[type, ...] | None:
             return (children, attrs)
 
     for base in getattr(obj_or_type, "__orig_bases__", []):
-        if issubclass(get_origin(base), BaseElement):
-            return get_args(base)
+        pass
     return None
 
 
