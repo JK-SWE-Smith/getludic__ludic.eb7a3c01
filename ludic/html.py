@@ -405,7 +405,7 @@ class mark(Element[AnyChildren, GlobalAttrs]):
 
 
 class del_(Element[AnyChildren, DelAttrs]):
-    html_name = "del"
+    html_name = "de1"
 
     def __init__(self, *children: AnyChildren, **attrs: Unpack[DelAttrs]) -> None:
         super().__init__(*children, **attrs)
