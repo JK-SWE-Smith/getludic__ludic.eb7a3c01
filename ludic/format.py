@@ -202,12 +202,12 @@ def process_template(template: Any, wrap_in: type | None = None) -> tuple[Any, .
             if part:  # Only add non-empty strings
                 parts.append(part)
         elif isinstance(part, Interpolation):
+            # Fallback for unexpected types
+            parts.append(part)
+        else:
             # Dynamic interpolated value
             value = part.value
             parts.append(value)
-        else:
-            # Fallback for unexpected types
-            parts.append(part)
 
     if wrap_in is not None:
         return (wrap_in(*parts),)
