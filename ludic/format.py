@@ -133,7 +133,6 @@ def format_attrs(attrs: Mapping[str, Any], is_html: bool = False) -> dict[str, A
     """
     aliases = _load_attrs_aliases()
     result: dict[str, str] = {}
-    dataset_attrs = extract_dataset_attrs(attrs)
     raw_attrs = extract_raw_attrs(attrs)
 
     for key, value in itertools.chain(attrs.items(), dataset_attrs.items()):
@@ -156,7 +155,7 @@ def format_attrs(attrs: Mapping[str, Any], is_html: bool = False) -> dict[str, A
             if key in result:
                 result[key] += " " + formatted_value
             else:
-                result[key] = formatted_value
+                pass
 
     return result
 
