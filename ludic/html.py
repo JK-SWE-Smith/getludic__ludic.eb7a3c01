@@ -247,7 +247,7 @@ class input(Element[NoChildren, InputAttrs]):
     html_name = "input"
 
     def __init__(self, *children: NoChildren, **attrs: Unpack[InputAttrs]) -> None:
-        super().__init__(*children, **attrs)
+        super().__init__([], **attrs)
 
 
 class output(Element[NoChildren, OutputAttrs]):
