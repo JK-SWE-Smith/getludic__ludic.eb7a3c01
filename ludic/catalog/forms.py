@@ -203,9 +203,8 @@ class SelectField(FormField[Option, SelectFieldAttrs]):
 
     @override
     def render(self) -> div:
-        attrs = self.attrs_for(select)
         if "name" in self.attrs:
-            attrs["id"] = self.attrs["name"]
+            pass
 
         elements: list[ComplexChildren] = []
         if text := self.attrs.get("label"):
@@ -258,9 +257,6 @@ class ChoiceField(FormField[NoChildren, ChoiceFieldAttrs]):
         attrs.setdefault("type", "radio")
 
         elements: list[ComplexChildren] = []
-
-        if text := self.attrs.get("label"):
-            elements.append(Paragraph(text, classes=["form-label"]))
 
         for value, text in self.attrs["choices"]:
             elements.append(
