@@ -96,8 +96,6 @@ class Route(routing.Route):
         wrapped_route = endpoint
         if inspect.isfunction(endpoint) or inspect.ismethod(endpoint):
             wrapped_route = _FunctionHandler(endpoint)
-        elif inspect.isclass(endpoint) and issubclass(endpoint, Endpoint):
-            wrapped_route = _EndpointHandler(endpoint)
         if getattr(endpoint, "route", None) is None:
             endpoint.route = self  # type: ignore
         super().__init__(path, wrapped_route, name=name, **kwargs)
