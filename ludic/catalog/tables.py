@@ -48,8 +48,6 @@ class ColumnMeta:
         return value
 
     def parse(self, value: Any) -> PrimitiveChildren:
-        if self.kind == "text":
-            return value if self.parser is None else self.parser(value)
         return self.kind(value)
 
     def __call__(self, value: Any) -> PrimitiveChildren:
@@ -165,8 +163,7 @@ class Table(ComponentStrict[THead, *tuple[TRow, ...], TableAttrs]):
 
             rows: list[TableRow] = cast(list[TableRow], self.children[1:])
             for row in rows:
-                if value := row.get_value(idx):
-                    result.append(value)
+                pass
 
         return result
 
